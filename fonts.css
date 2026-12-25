@@ -1,0 +1,435 @@
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/amiri-400-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/amiri-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/amiri-700-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/amiri-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/plex-400-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/plex-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/plex-600-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/plex-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* V6-POLISH-START */
+/* 1. Hide mobile bottom navigation bar strictly on desktop/laptop screens */
+@media (min-width: 1025px) {
+  .kfootnav, nav.kfootnav, body .kfootnav, .k8 .kfootnav {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+}
+
+/* 2. Hide thick native scrollbar on mobile top horizontal nav & prevent clipping */
+.kh .klinks, .kbar .klinks, nav.klinks {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  scroll-padding-inline: 14px;
+}
+.kh .klinks::-webkit-scrollbar, .kbar .klinks::-webkit-scrollbar, nav.klinks::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+@media (max-width: 1024px) {
+  .kh .klinks, .kbar .klinks, nav.klinks {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: 10px 22px !important;
+    gap: .4rem !important;
+    box-sizing: border-box !important;
+  }
+  .kh .klinks a, .kbar .klinks a, nav.klinks a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+  }
+}
+
+/* 3. Crisp contrast for secondary links inside dark emerald .readhead heroes (e.g. /latest) */
+.k8 main .readhead .text-link,
+.readhead a.text-link {
+  color: #fffefa !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  padding: .46rem 1rem !important;
+  border-radius: 999px !important;
+  display: inline-block !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+  transition: background .15s !important;
+}
+.k8 main .readhead .text-link:hover,
+.readhead a.text-link:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+.k8 main .readhead .button-dark {
+  background: #d4a34b !important;
+  color: #11231d !important;
+  border-color: #d4a34b !important;
+  font-weight: 800 !important;
+}
+
+/* 4. Generous readable spacing on .bab-list (especially /latest) */
+.bab-list {
+  list-style: none !important;
+  padding: 0 !important;
+  display: grid !important;
+  gap: .85rem !important;
+}
+.bab-list li a {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: .95rem !important;
+  padding: 1rem 1.1rem !important;
+  border-radius: 14px !important;
+  border: 1px solid #dbe5df !important;
+  background: #fffefa !important;
+  text-decoration: none !important;
+  transition: border-color .15s, box-shadow .15s !important;
+}
+.bab-list li a:hover {
+  border-color: #0b493e !important;
+  box-shadow: 0 6px 16px rgba(11,73,62,.08) !important;
+}
+.bab-list .bab-num {
+  flex: none !important;
+  display: inline-block !important;
+  padding: .28rem .72rem !important;
+  border-radius: 999px !important;
+  background: #e6f3ec !important;
+  color: #0b493e !important;
+  font-weight: 800 !important;
+  font-size: .8rem !important;
+  white-space: nowrap !important;
+  margin-top: .15rem !important;
+}
+.bab-list li a > span:last-child {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: .35rem !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+.bab-list li a strong {
+  color: #102a22 !important;
+  font-size: 1.03rem !important;
+  line-height: 1.5 !important;
+}
+.bab-list li a small {
+  color: #4b6158 !important;
+  font-size: .88rem !important;
+  line-height: 1.75 !important;
+}
+.bab-list li a time {
+  display: inline-block !important;
+  padding: .05rem .45rem !important;
+  border-radius: 6px !important;
+  background: #f2ece0 !important;
+  color: #6b4914 !important;
+  font-weight: 700 !important;
+  margin-inline-end: .35rem !important;
+}
+html[data-theme="dark"] .bab-list li a {
+  background: #132520 !important;
+  border-color: #25443b !important;
+}
+html[data-theme="dark"] .bab-list .bab-num {
+  background: #1a473a !important;
+  color: #93eccb !important;
+}
+html[data-theme="dark"] .bab-list li a strong { color: #eef7f2 !important; }
+html[data-theme="dark"] .bab-list li a small { color: #b7cfc4 !important; }
+html[data-theme="dark"] .bab-list li a time { background: #2c2415 !important; color: #f1cc7e !important; }
+@media (max-width: 640px) {
+  .bab-list li a { flex-direction: column !important; gap: .5rem !important; }
+}
+
+/* 5. Crisp Dark Mode contrast for footer visitor counter */
+html[data-theme="dark"] [data-visitor-counter],
+html[data-theme="dark"] .kfeet [data-visitor-counter] {
+  color: #d7ebe2 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] [data-visitor-counter] strong {
+  color: #8df0cb !important;
+}
+html[data-theme="dark"] [data-visitor-counter] a {
+  color: #f4d082 !important;
+}
+
+/* 6. Compact inline share bar (no wide empty box) */
+.kh-share-bar {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: .4rem !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: .42rem .78rem !important;
+  margin: .85rem 0 !important;
+  border-radius: 999px !important;
+  background: #f3f7f5 !important;
+  border: 1px solid #d5e2db !important;
+}
+.kh-share-bar span { font-size: .82rem !important; font-weight: 800 !important; color: #0b493e !important; }
+.kh-share-bar button { padding: .28rem .7rem !important; font-size: .8rem !important; border-radius: 999px !important; }
+html[data-theme="dark"] .kh-share-bar { background: #142722 !important; border-color: #274a40 !important; }
+html[data-theme="dark"] .kh-share-bar span { color: #8be4c5 !important; }
+
+/* 7. Floating Sticky Section TOC on long pages (46 Babs, Ghazawat, etc.) */
+.kh-float-toc-btn {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 940;
+  padding: .55rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid #d4a34b;
+  background: #0b493e;
+  color: #fffefa;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(11,73,62,.28);
+}
+.kh-float-toc-btn:hover { background: #093a31; }
+.kh-float-toc-drawer {
+  position: fixed;
+  bottom: 68px;
+  left: 18px;
+  z-index: 950;
+  width: min(330px, calc(100vw - 36px));
+  max-height: 62vh;
+  overflow-y: auto;
+  background: #fffefa;
+  border: 1px solid #cfe0d6;
+  border-radius: 16px;
+  padding: .9rem 1rem;
+  box-shadow: 0 16px 36px rgba(11,73,62,.24);
+}
+.kh-ftoc-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: .5rem; margin-bottom: .5rem; border-bottom: 1px solid #e1eae5; color: #0b493e; }
+.kh-ftoc-head button { border: 0; background: transparent; font-size: 1.1rem; cursor: pointer; color: #0b493e; font-weight: 800; }
+.kh-float-toc-drawer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .32rem; }
+.kh-float-toc-drawer a { display: block; padding: .35rem .55rem; border-radius: 8px; color: #1a3329; text-decoration: none; font-size: .88rem; line-height: 1.45; }
+.kh-float-toc-drawer a:hover { background: #eaf5ef; color: #0b493e; font-weight: 700; }
+html[data-theme="dark"] .kh-float-toc-drawer { background: #132520; border-color: #294c42; }
+html[data-theme="dark"] .kh-ftoc-head, html[data-theme="dark"] .kh-ftoc-head button { color: #8be4c5; border-bottom-color: #25453b; }
+html[data-theme="dark"] .kh-float-toc-drawer a { color: #ddeee6; }
+html[data-theme="dark"] .kh-float-toc-drawer a:hover { background: #1b382f; color: #8be4c5; }
+@media (max-width: 1024px) { .kh-float-toc-btn { bottom: 78px; left: 12px; } .kh-float-toc-drawer { bottom: 128px; left: 12px; } }
+@media print { .kh-float-toc-btn, .kh-float-toc-drawer { display: none !important; } }
+
+/* V8-POLISH-START */
+/* Crisp .readhead h1 contrast in BOTH Light & Dark mode across lessons & /quiz */
+.k8 main .readhead, html[data-theme="dark"] .k8 main .readhead {
+  background: linear-gradient(135deg, #0b493e, #123c36) !important;
+  color: #fffefa !important;
+}
+.k8 main .readhead h1, html[data-theme="dark"] .k8 main .readhead h1 {
+  color: #fffefa !important;
+}
+.k8 main .readhead .eyebrow, html[data-theme="dark"] .k8 main .readhead .eyebrow {
+  color: #f3d28b !important;
+}
+.k8 main .readhead .standfirst, html[data-theme="dark"] .k8 main .readhead .standfirst {
+  color: #e4f1eb !important;
+}
+/* Crisp .practice-note in Light & Dark mode (fixes /quiz white-on-cream!) */
+.practice-note {
+  margin: .65rem 0 !important;
+  padding: .72rem .95rem !important;
+  border-radius: 10px !important;
+  background: #fff8e8 !important;
+  color: #523b12 !important;
+  border: 1px solid #e6cf98 !important;
+}
+html[data-theme="dark"] .practice-note {
+  background: #241f12 !important;
+  color: #f5dfb4 !important;
+  border-color: #664f20 !important;
+}
+/* 4-Column Organized Footer */
+footer.kfeet.kh-v3-foot {
+  display: block !important;
+  padding: 2rem 1.25rem 1.5rem !important;
+}
+.kh-fgrid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr repeat(4, minmax(0, 1fr));
+  gap: 1.4rem 1.1rem;
+  align-items: start;
+  text-align: right;
+}
+.kh-fcol h3,.kh-fcol .kh-fh {
+  margin: 0 0 .55rem;
+  font-size: .92rem;
+  font-weight: 800;
+  color: #0b493e;
+  border-bottom: 1.5px solid #d5e2db;
+  padding-bottom: .35rem;
+}
+.kh-fcol a {
+  display: block !important;
+  padding: .22rem 0 !important;
+  font-size: .86rem !important;
+  color: #365045 !important;
+  text-decoration: none !important;
+}
+.kh-fcol a:hover { color: #0b493e !important; text-decoration: underline !important; }
+html[data-theme="dark"] .kh-fcol h3,.kh-fcol .kh-fh { color: #8be4c5; border-bottom-color: #27483e; }
+html[data-theme="dark"] .kh-fcol a { color: #c4dbd0 !important; }
+html[data-theme="dark"] .kh-fcol a:hover { color: #f4d082 !important; }
+@media (max-width: 900px) { .kh-fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kh-fbrand { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .kh-fgrid { grid-template-columns: 1fr; } }
+/* V8-POLISH-END */
+/* V6-POLISH-END */
+
+/* === V10.1-KFOOTNAV-ICON-FIX === */
+@media (max-width: 768px) {
+  nav.kfootnav {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px)) !important;
+    background: #fffefa !important;
+    border-top: 1px solid #d9d5c8 !important;
+  }
+  nav.kfootnav a {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    padding: 4px 2px !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    color: #0d5042 !important;
+    text-decoration: none !important;
+  }
+  nav.kfootnav svg, nav.kfootnav svg.kv {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.9 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+  }
+  html[data-theme="dark"] nav.kfootnav {
+    background: #0e1e19 !important;
+    border-top-color: #24433a !important;
+  }
+  html[data-theme="dark"] nav.kfootnav a {
+    color: #9cead0 !important;
+  }
+}
+
+/* === V12-SINGLE-ROW-1280-HEADER === */
+@media (min-width: 981px) {
+  header.kh.kh-v3 .kbar {
+    max-width: 1340px !important;
+    flex-wrap: nowrap !important;
+    gap: 0.45rem !important;
+    padding: 0.42rem 0.85rem !important;
+  }
+  header.kh.kh-v3 .kmark {
+    font-size: 0.94rem !important;
+    flex: 0 0 auto !important;
+  }
+  header.kh.kh-v3 .kmark img {
+    width: 30px !important;
+    height: 32px !important;
+  }
+  header.kh.kh-v3 .klinks {
+    flex-wrap: nowrap !important;
+    gap: 0.1rem !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+  }
+  header.kh.kh-v3 .klinks a {
+    padding: 0.32rem 0.5rem !important;
+    font-size: 0.84rem !important;
+    white-space: nowrap !important;
+  }
+  header.kh.kh-v3 .ktools {
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    gap: 0.22rem !important;
+  }
+  header.kh.kh-v3 .ktools a,
+  header.kh.kh-v3 .ktools button,
+  header.kh.kh-v3 .ktools .kh-theme-btn {
+    padding: 0.3rem 0.52rem !important;
+    font-size: 0.8rem !important;
+    white-space: nowrap !important;
+  }
+}

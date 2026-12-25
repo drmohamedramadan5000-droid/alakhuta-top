@@ -1,0 +1,476 @@
+.matnbox { background:#f3f1e6; border:1px solid var(--rule); border-inline-start:3px solid #a28246; border-radius:.45rem; padding:.7rem 1rem; margin:.9rem 0 }
+.matnbox summary { cursor:pointer; font-weight:600; font-size:.95rem; color:#3f5748 }
+.matn-excerpt { margin:.6rem 0; font-family:var(--serif); font-size:1.18rem; line-height:2.05; color:var(--ink) }
+.progressbox progress { -webkit-appearance:none; appearance:none; height:.55rem; border:0; border-radius:999px; background:#dfe6da; overflow:hidden }
+.progressbox progress::-webkit-progress-bar { background:#dfe6da; border-radius:999px }
+.progressbox progress::-webkit-progress-value { background:var(--green); border-radius:999px }
+.progressbox progress::-moz-progress-bar { background:var(--green); border-radius:999px }
+.statrow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin-top:1.6rem; max-width:34rem }
+.statrow div { background:#ffffff14; border:1px solid #e8cd9255; border-radius:.5rem; padding:.7rem .6rem; text-align:center }
+.statrow b { display:block; font-family:var(--serif); font-size:1.7rem; color:var(--gold) }
+.statrow span { font-size:.85rem; color:#dbe4da }
+@media(max-width:700px){ .header-inner nav { gap:.1rem .55rem } .header-inner nav a { font-size:.87rem; padding-block:.55rem } }
+
+/* text cards replacing stock architecture photos */
+.photocard { position: relative; display: grid; place-content: center; justify-items: center; gap: .45rem; text-align: center; padding: 1.1rem 1.4rem; background: radial-gradient(circle at 50% 0%, #1e5140 0%, #0b241d 72%); color: #f4e9d2; border: 1px solid #e8cd9255; border-radius: .55rem; overflow: hidden; box-sizing: border-box; }
+.photocard::before { content: ""; position: absolute; inset: .55rem; border: 1px solid #e8cd9238; border-radius: .3rem; pointer-events: none; }
+.photocard::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, #ffffff06 0 1.5px, transparent 1.5px 20px), repeating-linear-gradient(-45deg, #ffffff06 0 1.5px, transparent 1.5px 20px); pointer-events: none; }
+.photocard > * { position: relative; z-index: 1; }
+.pc-orn { color: #e9cf9a; font-size: .9rem; opacity: .75; line-height: 1; }
+.pc-title { font-family: var(--serif); font-size: clamp(1.45rem, 3.6vw, 2.15rem); line-height: 1.5; color: #eddcb8; }
+.pc-sub { font-family: var(--sans); font-size: .86rem; color: #f4e9d2b3; }
+.pagehead-photo.photocard { max-height: none; }
+
+/* زر تثبيت التطبيق */
+.install-app { display: inline-flex; align-items: center; gap: .4rem; margin-top: .55rem; padding: .5rem .9rem; border: 1px solid #e8cd9255; border-radius: .45rem; background: #ffffff0a; color: #eddcb8; font: 600 .9rem/1.2 var(--sans); cursor: pointer; }
+.install-app::before { content: "↓"; font-size: .95rem; line-height: 1; }
+.install-app:hover { background: #ffffff14; }
+
+/* فصل السيرة: تمييز أخبار كتب السيرة عن الصحيح */
+.sirah-block { border-inline-start: 3px solid #e8cd9266; padding-inline-start: 1rem; background: #ffffff05; border-radius: .3rem; }
+.sirah-label { font: 600 .82rem/1.6 var(--sans); color: #8a6d3b; margin: 0 0 .6rem; }
+.sirah-block h2 { font-size: 1.35rem; }
+
+/* فهرس فصول السيرة */
+.chapterlist { display: grid; gap: .6rem; margin-top: .8rem; }
+.chapter-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem; padding: .8rem .9rem; border: 1px solid #102b2322; border-radius: .6rem; background: #fff; text-decoration: none; color: inherit; }
+.chapter-row:hover { border-color: #c9a45c88; }
+.chapter-num { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: .45rem; background: #102b23; color: #eddcb8; font: 700 1rem/1 var(--serif); }
+.chapter-body { display: grid; gap: .18rem; }
+.chapter-title { font: 700 1.08rem/1.35 var(--serif); color: #102b23; }
+.chapter-meta { font: 600 .8rem/1.3 var(--sans); color: #8a6d3b; }
+.chapter-blurb { font: 400 .86rem/1.6 var(--sans); color: #4a4a4a; }
+.chapter-row-soon { opacity: .72; background: #faf7f0; }
+.chip { font: 600 .74rem/1 var(--sans); padding: .4rem .55rem; border-radius: 999px; white-space: nowrap; }
+.chip-done { background: #1e5140; color: #eaf3ee; }
+.chip-sum { background: #efe6d2; color: #6b5324; }
+.chip-soon { background: #efe9df; color: #7a6a55; }
+@media (max-width: 520px) { .chapter-row { grid-template-columns: auto 1fr; } .chapter-row .chip { grid-column: 2; justify-self: start; } }
+
+.faq { display: grid; gap: .5rem; }
+.faq-item { border: 1px solid #102b2322; border-radius: .55rem; padding: .7rem .9rem; background: #fff; }
+.faq-item summary { cursor: pointer; font: 700 1rem/1.5 var(--serif); color: #102b23; }
+.faq-item p { margin: .5rem 0 0; font: 400 .95rem/1.9 var(--sans); color: #3d3d3d; }
+
+.chapter-figure { margin: 0 auto 1.6rem; max-width: 62rem; }
+.chapter-figure img { width: 100%; height: auto; max-height: 26rem; object-fit: cover; border-radius: .7rem; display: block; }
+.chapter-figure figcaption { margin-top: .55rem; font: 400 .82rem/1.7 var(--sans); color: #6b6b6b; text-align: center; }
+.chapter-figure figcaption a { color: #8a6d3b; }
+
+/* شريط تثبيت التطبيق */
+.install-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:.75rem;justify-content:center;flex-wrap:wrap;padding:.7rem 1rem;background:#102b23;color:#f7f3e8;font-size:.95rem;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.install-bar[hidden]{display:none}
+.install-bar .button{padding:.4rem .9rem;font-size:.9rem}
+.install-close{background:none;border:0;color:#f7f3e8;font-size:1.4rem;line-height:1;cursor:pointer;padding:0 .3rem}
+
+/* نص الآية داخل الفقرة */
+.q{font-family:"Amiri","Scheherazade New",serif;color:#102b23;background:#f1ede1;padding:.05em .25em;border-radius:.25rem}
+
+/* عدّاد الزيارات */
+.visit-note{margin-top:.75rem;font-size:1rem;color:#102b23}
+.visit-note strong{font-size:1.15rem}
+.visit-line{margin-top:.5rem;font-size:.85rem;opacity:.85}
+
+/* مشغّل الفيديو المضمّن */
+.video-embed{position:relative;width:100%;max-width:52rem;margin-inline:auto;aspect-ratio:16/9;border-radius:.9rem;overflow:hidden;background:#0d1f19;box-shadow:0 10px 30px rgba(16,43,35,.18)}
+.video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-visual iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:.7rem}
+.video-visual{position:relative}
+
+/* مساحة أسفل الصفحة عند ظهور شريط التثبيت */
+body:has(.install-bar:not([hidden])){padding-bottom:3.6rem}
+
+/* الخط الزمني */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline:before{content:"";position:absolute;inset-block:0;inset-inline-start:7.5rem;width:2px;background:#d9d2c0}
+.tl-item{position:relative;display:grid;grid-template-columns:7rem 1fr;gap:1.5rem;padding:.85rem 0}
+.tl-when{text-align:end;font-weight:600;color:#102b23;font-size:.95rem}
+.tl-body{position:relative;padding-inline-start:1.25rem}
+.tl-body:before{content:"";position:absolute;inset-inline-start:-.45rem;top:.55rem;width:.75rem;height:.75rem;border-radius:50%;background:#b08d3f;border:2px solid #f7f3e8}
+.tl-body p{margin:0 0 .25rem}
+@media(max-width:640px){.timeline:before{inset-inline-start:.4rem}.tl-item{grid-template-columns:1fr;gap:.2rem}.tl-when{text-align:start;padding-inline-start:1.6rem}.tl-body{padding-inline-start:1.6rem}}
+
+/* readhead: align chapter and hadith headers with the site grid */
+.readhead{width:min(100% - 3rem,72rem);margin-inline:auto}
+@media (max-width:640px){.readhead{width:calc(100% - 2rem)}}
+/* التنقل بين فصول السيرة */
+.chapnav{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:min(100% - 3rem,72rem);margin:2.2rem auto 0}
+.chapnav-link{display:grid;gap:.25rem;padding:.85rem 1rem;border:1px solid #102b2322;border-radius:.6rem;background:#fff;text-decoration:none;color:inherit}
+.chapnav-link:hover{border-color:#c9a45c88}
+.chapnav-label{font:600 .8rem/1.4 var(--sans);color:#8a6d3b}
+.chapnav-title{font:700 1rem/1.4 var(--serif);color:#102b23}
+.chapnav-next{text-align:left}
+.chapnav-all{grid-column:1/-1;text-align:center;font:600 .86rem/1.6 var(--sans);color:#3f5748;text-decoration:none}
+.chapnav-all:hover{color:#102b23;text-decoration:underline}
+@media(max-width:640px){.chapnav{width:calc(100% - 2rem);grid-template-columns:1fr}.chapnav-next{text-align:right}}
+/* V6-POLISH-START */
+/* 1. Hide mobile bottom navigation bar strictly on desktop/laptop screens */
+@media (min-width: 1025px) {
+  .kfootnav, nav.kfootnav, body .kfootnav, .k8 .kfootnav {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+}
+
+/* 2. Hide thick native scrollbar on mobile top horizontal nav & prevent clipping */
+.kh .klinks, .kbar .klinks, nav.klinks {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  scroll-padding-inline: 14px;
+}
+.kh .klinks::-webkit-scrollbar, .kbar .klinks::-webkit-scrollbar, nav.klinks::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+@media (max-width: 1024px) {
+  .kh .klinks, .kbar .klinks, nav.klinks {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: 10px 22px !important;
+    gap: .4rem !important;
+    box-sizing: border-box !important;
+  }
+  .kh .klinks a, .kbar .klinks a, nav.klinks a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+  }
+}
+
+/* 3. Crisp contrast for secondary links inside dark emerald .readhead heroes (e.g. /latest) */
+.k8 main .readhead .text-link,
+.readhead a.text-link {
+  color: #fffefa !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  padding: .46rem 1rem !important;
+  border-radius: 999px !important;
+  display: inline-block !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+  transition: background .15s !important;
+}
+.k8 main .readhead .text-link:hover,
+.readhead a.text-link:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+.k8 main .readhead .button-dark {
+  background: #d4a34b !important;
+  color: #11231d !important;
+  border-color: #d4a34b !important;
+  font-weight: 800 !important;
+}
+
+/* 4. Generous readable spacing on .bab-list (especially /latest) */
+.bab-list {
+  list-style: none !important;
+  padding: 0 !important;
+  display: grid !important;
+  gap: .85rem !important;
+}
+.bab-list li a {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: .95rem !important;
+  padding: 1rem 1.1rem !important;
+  border-radius: 14px !important;
+  border: 1px solid #dbe5df !important;
+  background: #fffefa !important;
+  text-decoration: none !important;
+  transition: border-color .15s, box-shadow .15s !important;
+}
+.bab-list li a:hover {
+  border-color: #0b493e !important;
+  box-shadow: 0 6px 16px rgba(11,73,62,.08) !important;
+}
+.bab-list .bab-num {
+  flex: none !important;
+  display: inline-block !important;
+  padding: .28rem .72rem !important;
+  border-radius: 999px !important;
+  background: #e6f3ec !important;
+  color: #0b493e !important;
+  font-weight: 800 !important;
+  font-size: .8rem !important;
+  white-space: nowrap !important;
+  margin-top: .15rem !important;
+}
+.bab-list li a > span:last-child {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: .35rem !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+.bab-list li a strong {
+  color: #102a22 !important;
+  font-size: 1.03rem !important;
+  line-height: 1.5 !important;
+}
+.bab-list li a small {
+  color: #4b6158 !important;
+  font-size: .88rem !important;
+  line-height: 1.75 !important;
+}
+.bab-list li a time {
+  display: inline-block !important;
+  padding: .05rem .45rem !important;
+  border-radius: 6px !important;
+  background: #f2ece0 !important;
+  color: #6b4914 !important;
+  font-weight: 700 !important;
+  margin-inline-end: .35rem !important;
+}
+html[data-theme="dark"] .bab-list li a {
+  background: #132520 !important;
+  border-color: #25443b !important;
+}
+html[data-theme="dark"] .bab-list .bab-num {
+  background: #1a473a !important;
+  color: #93eccb !important;
+}
+html[data-theme="dark"] .bab-list li a strong { color: #eef7f2 !important; }
+html[data-theme="dark"] .bab-list li a small { color: #b7cfc4 !important; }
+html[data-theme="dark"] .bab-list li a time { background: #2c2415 !important; color: #f1cc7e !important; }
+@media (max-width: 640px) {
+  .bab-list li a { flex-direction: column !important; gap: .5rem !important; }
+}
+
+/* 5. Crisp Dark Mode contrast for footer visitor counter */
+html[data-theme="dark"] [data-visitor-counter],
+html[data-theme="dark"] .kfeet [data-visitor-counter] {
+  color: #d7ebe2 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] [data-visitor-counter] strong {
+  color: #8df0cb !important;
+}
+html[data-theme="dark"] [data-visitor-counter] a {
+  color: #f4d082 !important;
+}
+
+/* 6. Compact inline share bar (no wide empty box) */
+.kh-share-bar {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: .4rem !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: .42rem .78rem !important;
+  margin: .85rem 0 !important;
+  border-radius: 999px !important;
+  background: #f3f7f5 !important;
+  border: 1px solid #d5e2db !important;
+}
+.kh-share-bar span { font-size: .82rem !important; font-weight: 800 !important; color: #0b493e !important; }
+.kh-share-bar button { padding: .28rem .7rem !important; font-size: .8rem !important; border-radius: 999px !important; }
+html[data-theme="dark"] .kh-share-bar { background: #142722 !important; border-color: #274a40 !important; }
+html[data-theme="dark"] .kh-share-bar span { color: #8be4c5 !important; }
+
+/* 7. Floating Sticky Section TOC on long pages (46 Babs, Ghazawat, etc.) */
+.kh-float-toc-btn {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 940;
+  padding: .55rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid #d4a34b;
+  background: #0b493e;
+  color: #fffefa;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(11,73,62,.28);
+}
+.kh-float-toc-btn:hover { background: #093a31; }
+.kh-float-toc-drawer {
+  position: fixed;
+  bottom: 68px;
+  left: 18px;
+  z-index: 950;
+  width: min(330px, calc(100vw - 36px));
+  max-height: 62vh;
+  overflow-y: auto;
+  background: #fffefa;
+  border: 1px solid #cfe0d6;
+  border-radius: 16px;
+  padding: .9rem 1rem;
+  box-shadow: 0 16px 36px rgba(11,73,62,.24);
+}
+.kh-ftoc-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: .5rem; margin-bottom: .5rem; border-bottom: 1px solid #e1eae5; color: #0b493e; }
+.kh-ftoc-head button { border: 0; background: transparent; font-size: 1.1rem; cursor: pointer; color: #0b493e; font-weight: 800; }
+.kh-float-toc-drawer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .32rem; }
+.kh-float-toc-drawer a { display: block; padding: .35rem .55rem; border-radius: 8px; color: #1a3329; text-decoration: none; font-size: .88rem; line-height: 1.45; }
+.kh-float-toc-drawer a:hover { background: #eaf5ef; color: #0b493e; font-weight: 700; }
+html[data-theme="dark"] .kh-float-toc-drawer { background: #132520; border-color: #294c42; }
+html[data-theme="dark"] .kh-ftoc-head, html[data-theme="dark"] .kh-ftoc-head button { color: #8be4c5; border-bottom-color: #25453b; }
+html[data-theme="dark"] .kh-float-toc-drawer a { color: #ddeee6; }
+html[data-theme="dark"] .kh-float-toc-drawer a:hover { background: #1b382f; color: #8be4c5; }
+@media (max-width: 1024px) { .kh-float-toc-btn { bottom: 78px; left: 12px; } .kh-float-toc-drawer { bottom: 128px; left: 12px; } }
+@media print { .kh-float-toc-btn, .kh-float-toc-drawer { display: none !important; } }
+
+/* V8-POLISH-START */
+/* Crisp .readhead h1 contrast in BOTH Light & Dark mode across lessons & /quiz */
+.k8 main .readhead, html[data-theme="dark"] .k8 main .readhead {
+  background: linear-gradient(135deg, #0b493e, #123c36) !important;
+  color: #fffefa !important;
+}
+.k8 main .readhead h1, html[data-theme="dark"] .k8 main .readhead h1 {
+  color: #fffefa !important;
+}
+.k8 main .readhead .eyebrow, html[data-theme="dark"] .k8 main .readhead .eyebrow {
+  color: #f3d28b !important;
+}
+.k8 main .readhead .standfirst, html[data-theme="dark"] .k8 main .readhead .standfirst {
+  color: #e4f1eb !important;
+}
+/* Crisp .practice-note in Light & Dark mode (fixes /quiz white-on-cream!) */
+.practice-note {
+  margin: .65rem 0 !important;
+  padding: .72rem .95rem !important;
+  border-radius: 10px !important;
+  background: #fff8e8 !important;
+  color: #523b12 !important;
+  border: 1px solid #e6cf98 !important;
+}
+html[data-theme="dark"] .practice-note {
+  background: #241f12 !important;
+  color: #f5dfb4 !important;
+  border-color: #664f20 !important;
+}
+/* 4-Column Organized Footer */
+footer.kfeet.kh-v3-foot {
+  display: block !important;
+  padding: 2rem 1.25rem 1.5rem !important;
+}
+.kh-fgrid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr repeat(4, minmax(0, 1fr));
+  gap: 1.4rem 1.1rem;
+  align-items: start;
+  text-align: right;
+}
+.kh-fcol h3,.kh-fcol .kh-fh {
+  margin: 0 0 .55rem;
+  font-size: .92rem;
+  font-weight: 800;
+  color: #0b493e;
+  border-bottom: 1.5px solid #d5e2db;
+  padding-bottom: .35rem;
+}
+.kh-fcol a {
+  display: block !important;
+  padding: .22rem 0 !important;
+  font-size: .86rem !important;
+  color: #365045 !important;
+  text-decoration: none !important;
+}
+.kh-fcol a:hover { color: #0b493e !important; text-decoration: underline !important; }
+html[data-theme="dark"] .kh-fcol h3,.kh-fcol .kh-fh { color: #8be4c5; border-bottom-color: #27483e; }
+html[data-theme="dark"] .kh-fcol a { color: #c4dbd0 !important; }
+html[data-theme="dark"] .kh-fcol a:hover { color: #f4d082 !important; }
+@media (max-width: 900px) { .kh-fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kh-fbrand { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .kh-fgrid { grid-template-columns: 1fr; } }
+/* V8-POLISH-END */
+/* V6-POLISH-END */
+
+/* === V10.1-KFOOTNAV-ICON-FIX === */
+@media (max-width: 768px) {
+  nav.kfootnav {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px)) !important;
+    background: #fffefa !important;
+    border-top: 1px solid #d9d5c8 !important;
+  }
+  nav.kfootnav a {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    padding: 4px 2px !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    color: #0d5042 !important;
+    text-decoration: none !important;
+  }
+  nav.kfootnav svg, nav.kfootnav svg.kv {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.9 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+  }
+  html[data-theme="dark"] nav.kfootnav {
+    background: #0e1e19 !important;
+    border-top-color: #24433a !important;
+  }
+  html[data-theme="dark"] nav.kfootnav a {
+    color: #9cead0 !important;
+  }
+}
+
+/* === V12-SINGLE-ROW-1280-HEADER === */
+@media (min-width: 981px) {
+  header.kh.kh-v3 .kbar {
+    max-width: 1340px !important;
+    flex-wrap: nowrap !important;
+    gap: 0.45rem !important;
+    padding: 0.42rem 0.85rem !important;
+  }
+  header.kh.kh-v3 .kmark {
+    font-size: 0.94rem !important;
+    flex: 0 0 auto !important;
+  }
+  header.kh.kh-v3 .kmark img {
+    width: 30px !important;
+    height: 32px !important;
+  }
+  header.kh.kh-v3 .klinks {
+    flex-wrap: nowrap !important;
+    gap: 0.1rem !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+  }
+  header.kh.kh-v3 .klinks a {
+    padding: 0.32rem 0.5rem !important;
+    font-size: 0.84rem !important;
+    white-space: nowrap !important;
+  }
+  header.kh.kh-v3 .ktools {
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    gap: 0.22rem !important;
+  }
+  header.kh.kh-v3 .ktools a,
+  header.kh.kh-v3 .ktools button,
+  header.kh.kh-v3 .ktools .kh-theme-btn {
+    padding: 0.3rem 0.52rem !important;
+    font-size: 0.8rem !important;
+    white-space: nowrap !important;
+  }
+}

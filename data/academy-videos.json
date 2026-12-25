@@ -1,0 +1,138 @@
+{
+  "v": 1,
+  "academyPromo": {
+    "mp4": "/media/academy/alakhuta-academy-promo-16x9.mp4",
+    "youtubeId": "",
+    "title": "جولة تعريفية بأكاديمية السيرة النبوية (١٢٧ درسًا + شهادة QR)",
+    "dur": 61.8,
+    "size": 6435072
+  },
+  "lessons": {
+    "lesson-t1-01-ismuhu-nasabuhu": {
+      "slug": "lesson-t1-01-ismuhu-nasabuhu",
+      "title": "اسمه ونسبه الشريف ﷺ",
+      "order": 1,
+      "track": "t1",
+      "dur": 212.7,
+      "mp4": "/media/academy/t1/lesson-t1-01-ismuhu-nasabuhu.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-02-mawliduhu": {
+      "slug": "lesson-t1-02-mawliduhu",
+      "title": "مولده وما ثبت في تاريخه ﷺ",
+      "order": 2,
+      "track": "t1",
+      "dur": 219.8,
+      "mp4": "/media/academy/t1/lesson-t1-02-mawliduhu.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-03-tufulatuhu": {
+      "slug": "lesson-t1-03-tufulatuhu",
+      "title": "طفولته ونشأته ﷺ",
+      "order": 3,
+      "track": "t1",
+      "dur": 226.6,
+      "mp4": "/media/academy/t1/lesson-t1-03-tufulatuhu.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-04-sadiq-amin-khadija": {
+      "slug": "lesson-t1-04-sadiq-amin-khadija",
+      "title": "الصادق الأمين وزواجه من خديجة رضي الله عنها",
+      "order": 4,
+      "track": "t1",
+      "dur": 237.8,
+      "mp4": "/media/academy/t1/lesson-t1-04-sadiq-amin-khadija.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-05-bad-al-wahy": {
+      "slug": "lesson-t1-05-bad-al-wahy",
+      "title": "بدء الوحي",
+      "order": 5,
+      "track": "t1",
+      "dur": 219.55,
+      "mp4": "/media/academy/t1/lesson-t1-05-bad-al-wahy.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-06-dawa-makka": {
+      "slug": "lesson-t1-06-dawa-makka",
+      "title": "الدعوة في مكة",
+      "order": 6,
+      "track": "t1",
+      "dur": 220.0,
+      "mp4": "/media/academy/t1/lesson-t1-06-dawa-makka.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-07-hijra-madina": {
+      "slug": "lesson-t1-07-hijra-madina",
+      "title": "الهجرة إلى المدينة",
+      "order": 7,
+      "track": "t1",
+      "dur": 229.9,
+      "mp4": "/media/academy/t1/lesson-t1-07-hijra-madina.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-08-bina-mujtama": {
+      "slug": "lesson-t1-08-bina-mujtama",
+      "title": "بناء المجتمع في المدينة",
+      "order": 8,
+      "track": "t1",
+      "dur": 230.25,
+      "mp4": "/media/academy/t1/lesson-t1-08-bina-mujtama.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-09-fath-makka": {
+      "slug": "lesson-t1-09-fath-makka",
+      "title": "فتح مكة",
+      "order": 9,
+      "track": "t1",
+      "dur": 228.7,
+      "mp4": "/media/academy/t1/lesson-t1-09-fath-makka.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-10-hajjat-wada-wafat": {
+      "slug": "lesson-t1-10-hajjat-wada-wafat",
+      "title": "حجة الوداع ووفاته ﷺ",
+      "order": 10,
+      "track": "t1",
+      "dur": 224.95,
+      "mp4": "/media/academy/t1/lesson-t1-10-hajjat-wada-wafat.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-11-zawjatuhu-awladuhu": {
+      "slug": "lesson-t1-11-zawjatuhu-awladuhu",
+      "title": "زوجاته وأولاده وأهل بيته",
+      "order": 11,
+      "track": "t1",
+      "dur": 234.9,
+      "mp4": "/media/academy/t1/lesson-t1-11-zawjatuhu-awladuhu.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-12-akhlaquhu-shamailuhu": {
+      "slug": "lesson-t1-12-akhlaquhu-shamailuhu",
+      "title": "أخلاقه وشمائله",
+      "order": 12,
+      "track": "t1",
+      "dur": 230.8,
+      "mp4": "/media/academy/t1/lesson-t1-12-akhlaquhu-shamailuhu.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-13-quran-muajizatuhu": {
+      "slug": "lesson-t1-13-quran-muajizatuhu",
+      "title": "القرآن ومعجزاته الثابتة",
+      "order": 13,
+      "track": "t1",
+      "dur": 244.3,
+      "mp4": "/media/academy/t1/lesson-t1-13-quran-muajizatuhu.mp4",
+      "youtubeId": ""
+    },
+    "lesson-t1-14-mahabbatuhu-iqtida": {
+      "slug": "lesson-t1-14-mahabbatuhu-iqtida",
+      "title": "معنى محبته والاقتداء به",
+      "order": 14,
+      "track": "t1",
+      "dur": 229.4,
+      "mp4": "/media/academy/t1/lesson-t1-14-mahabbatuhu-iqtida.mp4",
+      "youtubeId": ""
+    }
+  }
+}
