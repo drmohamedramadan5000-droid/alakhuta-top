@@ -104,3 +104,45 @@ main.hd article.hadith :is(h2,h3){ font-size:20px !important; line-height:1.55 !
   .kh-w6-card :is(h2,h3){ font-size:22px !important; }
   main.hd article.hadith :is(h2,h3){ font-size:22px !important; }
 }
+
+/* ============================================================
+   بلوك ١١ — إصلاح التباين (الوضع الليلي أساسًا + عنصران نهاريان)
+   إضافة فوق البلوكات ١–١٠ فقط، بدون أي حذف أو تعديل عليها.
+   كل القواعد مقيّدة بـ html[data-theme="dark"] إلا ما نُصّ عليه.
+   ============================================================ */
+
+/* ١١.١ شارة حالة الوحدة (مفتوح/مكتمل) — كانت أخضر غامق على بطاقة غامقة (2.30:1)، ١٢٧ عنصرًا */
+html[data-theme="dark"] .unit-state{color:#9FE0C6!important}
+
+/* ١١.٢ لوح «دليل الدراسة السريع» — خلفيته gradient فاتح مثبّت inline في الـHTML،
+   فالوضع الليلي كان يقلب نصّه للفاتح ويترك اللوح فاتحًا (العنوان شبه مخفي). */
+html[data-theme="dark"] #v6-study-guide{
+  background:linear-gradient(135deg,#152420,#1B2B27)!important;
+  border-color:#33504A!important;box-shadow:none!important}
+/* وبطاقاته الأربع داخله كانت #fff صلبة مع نص وصفي فاتح بالوراثة (1.11:1) */
+html[data-theme="dark"] #v6-study-guide div[style*="minmax(210px,1fr)"] > div[style*="background:#fff"]{
+  background:#192B29!important;border-color:#33504A!important;color:#EDF3EF!important}
+html[data-theme="dark"] #v6-study-guide div[style*="minmax(210px,1fr)"] > div[style*="background:#fff"] strong{color:#9FE0C6!important}
+/* النصوص المكتوبة inline بأخضر غامق داخل اللوح */
+html[data-theme="dark"] #v6-study-guide [style*="color:#0b493e"],
+html[data-theme="dark"] #v6-study-guide [style*="color:#3d554b"]{color:#DCE9E3!important}
+
+/* ١١.٣ قسم اختبار تحديد المستوى (#v8-placement) — خلفية #fffefa ثابتة،
+   والعنوان والنص كانا فاتحين عليها (1.11 / 1.19:1) */
+html[data-theme="dark"] #v8-placement{
+  background:#192B29!important;border-color:#33504A!important;box-shadow:none!important}
+html[data-theme="dark"] #v8-placement :is(h2,h3,p,li){color:#EDF3EF!important}
+html[data-theme="dark"] #v8-placement [style*="color:#0b493e"],
+html[data-theme="dark"] #v8-placement [style*="color:#3d554b"]{color:#DCE9E3!important}
+
+/* ١١.٤ شارة «🎬 شرح مرئي + قراءة موثّقة» — أبيض على #c98a2c (2.93:1) */
+section.kh-vid-box > span[style*="c98a2c"]{background:#9A6612!important}
+
+/* ١١.٥ زر «🎯 ابدأ اختبار تحديد المستوى» — أبيض على #b87e22 (3.47:1) */
+#v8-pl-toggle{background:#9A6612!important}
+
+/* ١١.٦ الشرائح الفاتحة (#f5faf7 / #e6f4ed) داخل الألواح الليلية تبقى بنصّها الغامق */
+html[data-theme="dark"] :is(#v8-placement,#v6-study-guide) [style*="background:#f5faf7"],
+html[data-theme="dark"] :is(#v8-placement,#v6-study-guide) [style*="background:#f5faf7"] *,
+html[data-theme="dark"] :is(#v8-placement,#v6-study-guide) [style*="background:#e6f4ed"],
+html[data-theme="dark"] :is(#v8-placement,#v6-study-guide) [style*="background:#e6f4ed"] *{color:#0B493E!important}
