@@ -107,6 +107,27 @@ html[data-theme="dark"] .sy-events li strong{color:#9ce3ca}
 html[data-theme="dark"] .sy-events li span,html[data-theme="dark"] .sy-lessons{color:#d3e5de}
 html[data-theme="dark"] .sy-links a{background:#172f27;border-color:#2a4f43;color:#d2f0e5}
 </style>
+<style id="sira-sana-quran-css">
+.sy-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:1.25rem}
+.sy-meta-card{background:#f5faf7;border:1px solid #d0e3d9;border-radius:13px;padding:.8rem 1rem}
+.sy-meta-card small{display:block;font-size:.78rem;font-weight:800;color:#0d5042;margin-bottom:.25rem}
+.sy-meta-card span{font-size:.92rem;color:#1e352c;line-height:1.6;font-weight:600}
+.sy-q-card{background:linear-gradient(180deg,#fffef9,#fbf8ee);border:1.5px solid #e4d5ad;border-inline-start:4px solid #b8860b;border-radius:14px;padding:1.05rem 1.2rem;margin-bottom:12px}
+.sy-q-card:last-child{margin-bottom:0}
+.sy-q-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.55rem}
+.sy-q-ctx{font-size:.86rem;font-weight:700;color:#7a520c}
+.sy-q-ref{display:inline-flex;align-items:center;padding:.24rem .75rem;border-radius:999px;background:#0d5042;color:#fff;font-size:.8rem;font-weight:700;text-decoration:none}
+.sy-q-ref:hover{background:#093a2f}
+.sy-q-txt{font-family:'Amiri',serif;font-size:1.3rem;line-height:2.2;color:#122b22;margin:0}
+.sy-anum{color:#0d5042;font-size:.95rem;margin-inline:2px}
+html[data-theme="dark"] .sy-meta-card{background:#14241e;border-color:#254238}
+html[data-theme="dark"] .sy-meta-card small{color:#8dd7be}
+html[data-theme="dark"] .sy-meta-card span{color:#dceee7}
+html[data-theme="dark"] .sy-q-card{background:#1a1e16;border-color:#4b4328}
+html[data-theme="dark"] .sy-q-ctx{color:#e6c471}
+html[data-theme="dark"] .sy-q-txt{color:#eef5ef}
+html[data-theme="dark"] .sy-anum{color:#8dd7be}
+</style>
 </head>
 <body class="k8">
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -124,11 +145,17 @@ html[data-theme="dark"] .sy-links a{background:#172f27;border-color:#2a4f43;colo
     <p>سنة البناء التأسيسي في المدينة المنورة: المسجد النبوي مركزًا للأمة، والمؤاخاة حلًا عبقريًا للاندماج، وصحيفة المدينة أول دستور تعايش مكتوب.</p>
   </section>
 
+  <div class="sy-meta-grid"><div class="sy-meta-card"><small>التاريخ</small><span>السنة ١ هـ (ربيع الأول — ذو الحجة)</span></div><div class="sy-meta-card"><small>المواضع</small><span>قباء · المسجد النبوي · المدينة المنورة · سيف البحر · رابغ</span></div><div class="sy-meta-card"><small>الأعلام</small><span>أبو أيوب الأنصاري · عبد الرحمن بن عوف · سعد بن الربيع · حمزة · عبيدة</span></div></div>
   <section class="sy-sec">
     <h2>📌 أبرز أحداث هذه السنة مرتّبة</h2>
     <ul class="sy-events"><li><strong>تأسيس مسجد قباء والمسجد النبوي</strong><span>بنى مسجد قباء عند وصوله، ثم اشترى مربد الغلامين اليتيمين وبنى المسجد النبوي بيديه مع أصحابه فكان للعبادة والعلم والشورى.</span></li><li><strong>المؤاخاة بين المهاجرين والأنصار</strong><span>آخى بين المهاجرين الذين تركوا أموالهم وبين الأنصار الذين قاسموهم الدور والمزارع بروح إيثار فريدة.</span></li><li><strong>كتابة صحيفة المدينة</strong><span>وثيقة نظّمت الحقوق والواجبات بين المسلمين وطوائف المدينة على أساس العدل والدفاع المشترك والوفاء بالعهد.</span></li><li><strong>بواكير السرايا لتأمين المدينة</strong><span>بعث سرية حمزة إلى سيف البحر وسرية عبيدة بن الحارث إلى رابغ لكسر هيمنة قريش وتأمين حدود المدينة.</span></li></ul>
   </section>
 
+<section class="sy-sec" id="sy-quran">
+    <h2>📖 الآيات القرآنية المتصلة بهذه السنة (بالرسم العثماني)</h2>
+<div class="sy-q-card"><div class="sy-q-head"><span class="sy-q-ctx">✦ المسجد الذي أُسِّس على التقوى من أول يوم</span><a class="sy-q-ref" href="/surah-9-at-tawba">سورة التَّوۡبَةِ — آية ١٠٨ ←</a></div><p class="sy-q-txt">لَا تَقُمْ فِيهِ أَبَدًۭا ۚ لَّمَسْجِدٌ أُسِّسَ عَلَى ٱلتَّقْوَىٰ مِنْ أَوَّلِ يَوْمٍ أَحَقُّ أَن تَقُومَ فِيهِ ۚ فِيهِ رِجَالٌۭ يُحِبُّونَ أَن يَتَطَهَّرُوا۟ ۚ وَٱللَّهُ يُحِبُّ ٱلْمُطَّهِّرِينَ <span class="sy-anum">﴿١٠٨﴾</span></p></div>
+<div class="sy-q-card"><div class="sy-q-head"><span class="sy-q-ctx">✦ ثناء الله على إيثار الأنصار ومحبّتهم للمهاجرين</span><a class="sy-q-ref" href="/surah-59-al-hashr">سورة الحَشۡرِ — آية ٩ ←</a></div><p class="sy-q-txt">وَٱلَّذِينَ تَبَوَّءُو ٱلدَّارَ وَٱلْإِيمَٰنَ مِن قَبْلِهِمْ يُحِبُّونَ مَنْ هَاجَرَ إِلَيْهِمْ وَلَا يَجِدُونَ فِى صُدُورِهِمْ حَاجَةًۭ مِّمَّآ أُوتُوا۟ وَيُؤْثِرُونَ عَلَىٰٓ أَنفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌۭ ۚ وَمَن يُوقَ شُحَّ نَفْسِهِۦ فَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ <span class="sy-anum">﴿٩﴾</span></p></div>
+  </section>
   <section class="sy-sec">
     <h2>💡 أهم الدروس والعِبر التربوية</h2>
     <ul class="sy-lessons"><li>المسجد والتعليم والأخوة الإيمانية هي الركائز الأولى لأي مجتمع ناجح.</li><li>العدل والمواثيق المكتوبة أساس الاستقرار في المجتمعات المتنوعة.</li><li>المبادرة الواعية لحماية المجتمع تمنع العدو من الاستفراد به.</li></ul>
