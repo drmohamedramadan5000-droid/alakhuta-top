@@ -1,0 +1,64 @@
+/* =====================================================================
+   خُطى — طبقة إصلاح الخط للصفحات الحيّة
+   ٢٦ ديسمبر ٢٠٢٦ · قواعد إضافية فقط: لا تحذف ولا تخفي شيئًا، ولا تلمس التخطيط.
+   تُحمَّل بعد bundle الموقع: <link rel="stylesheet" href="/kh-type-fix.css"/>
+   ===================================================================== */
+:root{
+  --kh-read:'KhutaText','Amiri','Noto Naskh Arabic',serif;
+  --kh-ui:'KhutaUI','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+/* ---------- ١) صفحات الحديث /h/* — الشرح كان ١٢٫٥px ---------- */
+article.hadith p.note,article.hadith .note{
+  font-family:var(--kh-read) !important;
+  font-size:17px !important;
+  line-height:1.85 !important;
+}
+article.hadith .matn{ font-size:20px !important; line-height:1.9 !important; }
+main.hd :is(h1,h2,h3,h4,p,li,blockquote){ font-family:var(--kh-read) !important; }
+
+/* ---------- ٢) فقرات القراءة في الصفحات المحوّلة (يوم-life / السنن / غيرها) ---------- */
+body.kp main .kp-learning :is(p,li){
+  font-family:var(--kh-read) !important;
+  font-size:20px !important;
+  line-height:1.9 !important;
+}
+body.kp main :is(p.kp-lead,p.kp-note,p.kp-p,p.kp-hnote,p.kp-hmean){
+  font-family:var(--kh-read) !important;
+  font-size:20px !important;
+  line-height:1.9 !important;
+}
+
+/* ---------- ٣) صفحات القراءة /reading/* — كانت ٢٤px وفقرات ملزوقة ---------- */
+article.paper .para p,article.paper .para li{
+  font-family:var(--kh-read) !important;
+  font-size:20px !important;
+  line-height:1.9 !important;
+}
+article.paper .para p + p{ margin-top:.85em !important; }
+article.paper :is(h1,h2,h3,h4,p,li,blockquote){ font-family:var(--kh-read) !important; }
+
+/* ---------- ٤) /videos — ٣ عائلات خطوط وحجم بيتغيّر بين الموبايل والديسكتوب ---------- */
+body.page-videos main :is(p,li,blockquote){
+  font-family:var(--kh-read) !important;
+  font-size:20px !important;
+  line-height:1.9 !important;
+}
+body.page-videos main :is(h1,h2,h3,h4){ font-family:var(--kh-read) !important; }
+body.page-videos :is(.kh-vsub,.pagehead-inner p,.note.box p,.kv,time,small,figcaption){
+  font-family:var(--kh-ui) !important;
+}
+
+/* ---------- ٥) /progress — خط Noto ثالث + عناوين أصغر من المتن ---------- */
+body.k8 .khp-wrap :is(p,span,strong,em,a){ font-family:var(--kh-ui) !important; }
+body.k8 .khp-wrap :is(h1,h2,h3){ font-family:var(--kh-read) !important; }
+body.k8 .khp-wrap :is(h2,h3){ font-size:20px !important; line-height:1.6 !important; }
+
+/* ---------- ٦) /academy — فقرات متلاصقة بدون فاصل ---------- */
+body.k8 main .section3 p + p{ margin-top:.85em !important; }
+
+/* ---------- ٧) تسميات صغيرة جدًا في الصفحات دي ---------- */
+body.page-videos :is(small,.kv,time),article.hadith :is(.src,.ref,footer){
+  font-family:var(--kh-ui) !important;
+  font-size:14px !important;
+}
