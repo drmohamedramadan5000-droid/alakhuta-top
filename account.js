@@ -862,17 +862,21 @@
 
     const register = el("form");
     register.innerHTML = `<h2>إنشاء حساب (اختياري)</h2>
-      <p class="note"><strong>تنبيه مهم قبل التسجيل:</strong> البريد الإلكتروني اختياري وغير مطلوب، لذا سيُعرض لك فور إنشاء الحساب <strong>«رمز استعادة» لمرة واحدة فقط</strong> — احفظه في مكان آمن لأنه وسيلتك الأساسية لاستعادة الحساب إن نسيت كلمة المرور.</p>
+      <p class="note"><strong>تنبيه مهم قبل التسجيل:</strong> البريد الإلكتروني <strong>مطلوب</strong> لإنشاء الحساب واستعادة كلمة المرور، وسيُعرض لك فور إنشاء الحساب <strong>«رمز استعادة» لمرة واحدة فقط</strong> — احفظه في مكان آمن.</p>
       <label>اسم المستخدم <input name="username" autocomplete="username" required></label>
+      <label>البريد الإلكتروني <input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr" required></label>
       <label>كلمة المرور (٨ أحرف على الأقل)
         <input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
       <label><input type="checkbox" name="isChild"> حساب طفل (ينشئه ولي الأمر — يُخفي الدرجات علنًا ولا يجمع أي بيانات تواصل ويمكن ربطه بلوحة ولي الأمر)</label>
       <button type="submit">إنشاء الحساب</button>`;
     register.addEventListener("submit", async e => {
       e.preventDefault();
+      const em = (register.email.value || "").trim();
+      if (!em) { msg.textContent = "يرجى إدخال البريد الإلكتروني، فهو مطلوب لإنشاء الحساب واستعادة كلمة المرور."; register.email.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = "يرجى إدخال بريد إلكتروني صحيح مثل name@example.com."; register.email.focus(); return; }
       try {
         const data = await api("/api/auth/register", { method: "POST", body: JSON.stringify(
-          { username: register.username.value, password: register.password.value,
+          { username: register.username.value, password: register.password.value, email: em,
             isChild: register.isChild.checked }) });
         await importLocal();
         msg.textContent = `أُنشئ الحساب. رمز الاستعادة (احفظه في مكان آمن، لن يظهر مرة أخرى): ${data.recoveryCode}`;
