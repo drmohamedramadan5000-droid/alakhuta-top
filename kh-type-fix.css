@@ -88,3 +88,19 @@ html[data-theme="dark"] footer.kfeet strong{ color:#a8e0c8 !important; }
 /* ---------- ٩) ترويسات أعمدة الفوتر: لون الوضع الليلي كان بيتسرّب للنهاري ---------- */
 html:not([data-theme="dark"]) .kh-fcol .kh-fh,
 html:not([data-theme="dark"]) .kh-fcol h3{ color:#0b493e !important; }
+
+/* ---------- ١٠) تسلسل العناوين: مفيش عنوان أصغر من المتن ----------
+   المتن ٢٠px، فالعناوين: h2 ≥ ٢٢px، h3 ≥ ٢١px (وديسكتوب: ٢٤ / ٢٢).
+   حجم فقط — مفيش تغيير في الألوان أو المسافات أو التخطيط. */
+main.v3-wrap .v4-topic-box :is(h2,h3){ font-size:22px !important; line-height:1.45 !important; }
+.kh-vcard-body :is(h2,h3){ font-size:21px !important; line-height:1.45 !important; }
+body.k8 .khp-wrap :is(h2,h3){ font-size:22px !important; line-height:1.45 !important; }
+.kh-w6-card :is(h2,h3){ font-size:21px !important; line-height:1.45 !important; }
+main.hd article.hadith :is(h2,h3){ font-size:20px !important; line-height:1.55 !important; }
+@media (min-width:900px){
+  main.v3-wrap .v4-topic-box :is(h2,h3){ font-size:24px !important; }
+  .kh-vcard-body :is(h2,h3){ font-size:22px !important; }
+  body.k8 .khp-wrap :is(h2,h3){ font-size:24px !important; }
+  .kh-w6-card :is(h2,h3){ font-size:22px !important; }
+  main.hd article.hadith :is(h2,h3){ font-size:22px !important; }
+}
