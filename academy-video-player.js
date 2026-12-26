@@ -38,7 +38,8 @@ html[data-theme="dark"] .kh-vid-soon{background:#132621!important;border-color:#
     if (item.youtubeId) {
       return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.youtubeId)}?rel=0" title="${item.title || "شرح الدرس"}" allowfullscreen></iframe>`;
     }
-    return `<video controls preload="metadata" playsinline src="${item.mp4}"></video>`;
+    const pname = (item.mp4 || "").split("/").pop().replace(/\.[^.]+$/, "");
+    return `<video controls preload="metadata" playsinline${pname ? ` poster="/assets/poster/${pname}.jpg"` : ""} src="${item.mp4}"></video>`;
   }
 
   // 1) /academy page — mount Academy Promo Video + Track 1 Video Lessons Grid
