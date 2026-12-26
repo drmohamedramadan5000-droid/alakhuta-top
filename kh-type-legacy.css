@@ -1,0 +1,47 @@
+/* =====================================================================
+   خُطى — رقعة الخط للصفحات القديمة المحسّنة (صفحات الأبواب وأمثالها)
+   لا تلمس التخطيط: تغيّر الخطوط والأحجام فقط.
+   اختيار محمد (٢٦ ديسمبر ٢٠٢٦): أميري للمتن والعناوين، ٢٠px / تباعد ١٫٩،
+   والملاحة والأزرار والتسميات على خط الواجهة.
+   تُحمَّل بعد bundle الموقع.
+   ===================================================================== */
+:root{
+  --font-read:'KhutaText','Amiri','Noto Naskh Arabic',serif;
+  --font-ui:'KhutaUI','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+body{ font-family:var(--font-ui); }
+
+/* العناوين: أميري */
+h1,h2,h3,h4,h5,h6,blockquote{ font-family:var(--font-read) !important; }
+
+/* متن الحديث والشرح والفقرات الطويلة: ٢٠px / تباعد ١٫٩ */
+.matn-excerpt,.matnbox,.matnbox :is(p,div,span),blockquote,blockquote :is(p,div),
+.prose-block p,.standfirst,.qa-answer,.kh-bab-hitem :is(p,.matn){
+  font-family:var(--font-read) !important;
+  font-size:20px !important;
+  line-height:1.9 !important;
+}
+
+/* الملاحة والأزرار والتسميات: خط الواجهة الواضح */
+header :is(a,button,span),nav :is(a,button,span),button,.kp-pill,.kv,.mp-cap,.kh-fh,small,time,figcaption{
+  font-family:var(--font-ui) !important;
+}
+
+/* كل فقرة نصية على خط القراءة (كان بعضها على خط الواجهة أو على Noto مباشرة) */
+p{ font-family:var(--font-read) !important; font-size:20px !important; line-height:1.9 !important; }
+/* تسميات الخريطة داخل SVG تبقى بخط الواجهة (أميري في ٩px غير مقروء) */
+svg text{ font-family:var(--font-ui) !important; }
+
+/* ---------- صفحة الغزوات (ghz-*) ---------- */
+/* نص الشريط الداكن يفضل فاتح فوق الأخضر */
+.ghz-hero h1,.ghz-hero p,.ghz-hero .eyebrow,.ghz-hero strong{ color:#fffefa !important; }
+.ghz-hero p{ color:#eef2ea !important; }
+.ghz-hero .eyebrow{ color:#f0d9a8 !important; }
+/* أصغر من ١٣px يترفع */
+.ghz-card-date,.ghz-card-place,.ghz-year-count,.ghz-year-note,.ghz-rule-tag,.ghz-section-title small,.ghz-stats span{
+  font-size:13px !important; line-height:1.7 !important;
+}
+.ghz-stats span{ font-weight:800 !important; }
+/* عناوين الكروت والوصف على خط القراءة */
+.ghz-card-title{ font-family:var(--font-read) !important; }
+.ghz-card-desc{ font-family:var(--font-read) !important; font-size:20px !important; line-height:1.9 !important; }

@@ -1,0 +1,516 @@
+/* =====================================================================
+   نظام «خُطى» للتنسيق — Khuta Layout & Type System
+   إصدار 1.0 · ٢٦ ديسمبر ٢٠٢٦
+   ملف واحد يحكم: الخطوط، مقياس الأحجام، المسافات، عرض عمود القراءة،
+   تسلسل العناوين، فصل الأقسام، والبطاقات.
+   يُحمَّل بعد bundle الموقع. الجذر: body.kp
+   ===================================================================== */
+
+/* ---------- 1. الرموز (Tokens) ---------- */
+:root{
+  /* لون النص: خمس قيم فقط لكل الموقع */
+  --ink:#172e25;          /* العناوين */
+  --body:#2b3e36;         /* المتن */
+  --muted:#5c6f66;        /* الشروح والهوامش */
+  --brand:#0d5042;        /* هوية */
+  --gold:#8a5a12;         /* تمييز */
+
+  /* أسطح وحدود */
+  --page:#f8f6ef;
+  --paper:#fffefa;
+  --soft:#f2f5f0;
+  --line:#e2d9c2;
+  --line-2:#ece7da;
+  --band:#0d5042;
+  --band-ink:#fffefa;
+  --band-soft:#f3dca8;
+
+  /* الخطوط: دور واحد لكل عائلة */
+  --font-ui:'KhutaUI','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+  /* اختيار محمد (٢٦ ديسمبر ٢٠٢٦): أميري للمتن والعناوين، والملاحة والأزرار والأرقام بخط الواجهة */
+  --font-read:'KhutaText','Amiri','Noto Naskh Arabic',serif;
+
+  /* مقياس الأحجام: ٧ درجات + عرض الصفحة */
+  --t-micro:13px;
+  --t-small:15px;
+  --t-base:17px;
+  --t-read:20px;              /* متن القراءة: ٢٠px موبايل وديسكتوب */
+  --t-h4:21px;
+  --t-h3:clamp(21px,1.8vw,23px);
+  --t-h2:clamp(23px,2.2vw,27px);
+  --t-h1:clamp(28px,3.4vw,36px);
+  --t-display:clamp(30px,3.8vw,42px);
+
+  /* ارتفاعات الأسطر */
+  --lh-read:1.9;
+  --lh-ui:1.7;
+  --lh-head:1.35;
+  --lh-matn:1.9;
+
+  /* مسافات: مضاعفات ٤ */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px;
+  --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+
+  /* عروض الأعمدة */
+  --w-page:1320px;   /* أقصى عرض للصفحة */
+  --w-grid:1120px;   /* عمود الشبكات والبطاقات */
+  --w-read:760px;    /* عمود القراءة: ٦٥–٧٥ حرفًا */
+
+  --r-lg:20px; --r-md:14px; --r-sm:10px; --r-pill:999px;
+}
+
+/* ---------- 2. الأساس ---------- */
+body.kp{
+  margin:0;
+  background:var(--page);
+  color:var(--body);
+  font-family:var(--font-ui);
+  font-size:var(--t-base);
+  line-height:var(--lh-ui);
+  overflow-x:clip;              /* يمنع أي عنصر من كسر عرض الجوال */
+  -webkit-text-size-adjust:100%;
+}
+body.kp main,body.kp #main{
+  display:block;
+  width:calc(100% - 32px);
+  max-width:var(--w-page);
+  margin-inline:auto;
+  padding-block:var(--s6) var(--s8);
+}
+body.kp main.read{ max-width:var(--w-read); }
+body.kp a{ color:var(--brand); text-decoration-thickness:1px; text-underline-offset:3px; }
+body.kp :focus-visible{ outline:3px solid var(--gold); outline-offset:2px; border-radius:6px; }
+body.kp img,body.kp svg{ max-width:100%; height:auto; }
+
+/* ---------- 3. العناوين: تسلسل واحد ---------- */
+body.kp main :is(h1,h2,h3,h4){
+  font-family:var(--font-read);
+  color:var(--ink);
+  line-height:var(--lh-head);
+  overflow-wrap:break-word;
+  text-wrap:balance;
+  margin:0;
+}
+body.kp main h1{ font-size:var(--t-h1); font-weight:700; }
+body.kp main h2{ font-size:var(--t-h2); font-weight:700; }
+body.kp main h3{ font-size:var(--t-h3); font-weight:600; }
+body.kp main h4{ font-size:var(--t-h4); font-weight:600; color:var(--brand); }
+body.kp main :is(h1,h2,h3)+*{ margin-block-start:var(--s3); }
+
+/* ---------- 4. المتن ---------- */
+body.kp main p{ margin:0 0 var(--s4); }
+body.kp .kp-prose{
+  font-family:var(--font-read);
+  font-size:var(--t-read);
+  line-height:var(--lh-read);
+  color:var(--body);
+  max-width:var(--w-read);
+}
+body.kp .kp-prose p{ margin:0 0 1em; }
+body.kp .kp-lead{
+  font-size:var(--t-read);
+  line-height:1.85;
+  color:var(--body);
+  max-width:62ch;
+}
+body.kp .kp-note,body.kp .kp-meta{ font-size:var(--t-small); color:var(--muted); line-height:1.75; }
+body.kp .kp-meta{ display:flex; flex-wrap:wrap; gap:var(--s2) var(--s4); align-items:center; }
+body.kp .kp-eyebrow{
+  display:inline-block; font-size:var(--t-micro); font-weight:700;
+  letter-spacing:.01em; color:var(--gold); margin:0 0 var(--s2);
+}
+
+/* ---------- 5. ترويسة الصفحة (شريط داكن) ---------- */
+body.kp .kp-page-head{
+  background:var(--band);
+  color:var(--band-ink);
+  border-radius:var(--r-lg);
+  padding:clamp(var(--s5),4vw,var(--s7)) clamp(var(--s4),3vw,var(--s6));
+  margin-block-end:var(--s7);
+}
+body.kp .kp-page-head .kp-eyebrow{ color:var(--band-soft); }
+body.kp .kp-page-head h1{ color:var(--band-ink); font-size:var(--t-display); max-width:22ch; }
+body.kp .kp-page-head .kp-lead{ color:#eef2ea; max-width:60ch; margin-block-start:var(--s3); }
+body.kp .kp-page-head .kp-meta{ color:#d8e3da; }
+body.kp .kp-page-head .kp-meta a{ color:var(--band-soft); }
+body.kp .kp-page-head :is(.kp-toc,.kp-actions){ margin-block-start:var(--s5); }
+
+/* فهرس داخلي */
+body.kp .kp-toc{ display:flex; flex-wrap:wrap; gap:var(--s2); padding:0; margin:0; list-style:none; }
+body.kp .kp-toc a{
+  display:inline-block; padding:var(--s2) var(--s3);
+  border:1px solid rgba(255,255,255,.32); border-radius:var(--r-pill);
+  color:var(--band-ink); text-decoration:none;
+  font-size:var(--t-small); font-weight:600; line-height:1.4;
+}
+body.kp .kp-toc a:hover{ background:rgba(255,255,255,.14); }
+
+/* ---------- 6. الأقسام ---------- */
+body.kp .kp-section{ margin-block-start:var(--s8); }
+body.kp .kp-section:first-of-type{ margin-block-start:0; }
+body.kp .kp-section-head{
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:var(--s3); flex-wrap:wrap;
+  border-block-end:1px solid var(--line);
+  padding-block-end:var(--s3);
+  margin-block-end:var(--s5);
+}
+body.kp .kp-section-head h2{ flex:1 1 auto; min-width:0; }
+body.kp .kp-section-head .kp-count{
+  font-family:var(--font-ui);
+  font-size:var(--t-small); font-weight:700; color:var(--brand);
+  background:var(--paper); border:1px solid var(--line);
+  border-radius:var(--r-pill); padding:var(--s1) var(--s3); white-space:nowrap;
+}
+
+/* ---------- 7. الشبكات والبطاقات ---------- */
+body.kp .kp-grid{ display:grid; gap:var(--s4); grid-template-columns:1fr; }
+@media (min-width:720px){ body.kp .kp-grid-2,body.kp .kp-grid-3{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:1040px){ body.kp .kp-grid-3{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+body.kp .kp-card{
+  display:flex; flex-direction:column; gap:var(--s3);
+  background:var(--paper); border:1px solid var(--line-2);
+  border-radius:var(--r-md); padding:var(--s5);
+  min-width:0;
+}
+body.kp .kp-card .kp-num{ font-size:var(--t-micro); font-weight:700; color:var(--gold); }
+body.kp .kp-card h3{ font-size:var(--t-h3); color:var(--brand); }
+body.kp .kp-card h3 a{ color:inherit; text-decoration:none; }
+body.kp .kp-card p{ font-size:var(--t-base); line-height:1.8; color:var(--body); margin:0; }
+body.kp .kp-card .kp-cta{ margin-block-start:auto; font-size:var(--t-small); font-weight:700; color:var(--brand); text-decoration:none; }
+body.kp .kp-card .kp-cta:hover{ text-decoration:underline; }
+
+/* شرائح صغيرة */
+body.kp .kp-pills{ display:flex; flex-wrap:wrap; gap:var(--s2); }
+body.kp .kp-count{
+  font-family:var(--font-ui);
+  font-size:var(--t-small);
+  font-weight:700;
+  color:var(--brand);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--r-pill);
+  padding:2px var(--s3);
+  line-height:1.7;
+  white-space:nowrap;
+}
+body.kp .kp-pill{
+  font-size:var(--t-micro); font-weight:600; line-height:1.4;
+  color:var(--brand); background:var(--soft);
+  border:1px solid #dfe8e2; border-radius:var(--r-pill);
+  padding:var(--s1) var(--s3); text-decoration:none;
+}
+body.kp .kp-pill:hover{ background:#e7efe9; }
+
+/* بطاقة باب (قائمة السيرة) */
+body.kp .kp-bab-list{ display:grid; gap:var(--s3); grid-template-columns:1fr; padding:0; margin:0; list-style:none; }
+@media (min-width:760px){ body.kp .kp-bab-list{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+body.kp .kp-bab-list a{
+  display:flex; flex-direction:column; gap:var(--s1);
+  background:var(--paper); border:1px solid var(--line-2);
+  border-radius:var(--r-sm); padding:var(--s4) var(--s5);
+  text-decoration:none; color:var(--ink); font-size:var(--t-base); font-weight:600;
+  line-height:1.6; height:100%;
+}
+body.kp .kp-bab-list a:hover{ border-color:var(--brand); }
+body.kp .kp-bab-list small{ font-size:var(--t-micro); font-weight:700; color:var(--gold); }
+
+/* ---------- 8. حديث: متن + شرح + مصدر ---------- */
+body.kp .kp-hadith{ padding-block:var(--s6); border-block-start:1px solid var(--line-2); }
+body.kp .kp-hadith:first-of-type{ border-block-start:0; padding-block-start:var(--s2); }
+body.kp .kp-hadith h3{ margin-block-end:var(--s2); color:var(--brand); }
+body.kp .kp-matn{
+  font-family:var(--font-read);
+  font-size:var(--t-read);
+  line-height:var(--lh-read);
+  color:#241f20;
+  background:#eaf1ea;
+  border:1px solid #dfe6da;
+  border-inline-start:4px solid #c9a86a;
+  border-radius:var(--r-sm);
+  padding:var(--s4) var(--s5) var(--s5);
+  margin:var(--s3) 0;
+  overflow-wrap:break-word;
+  word-break:normal;
+  text-align:start;
+}
+/* تسمية صندوق المتن: تمنع إن الصندوق يبان فاضي وتوضّح إن اللي تحته شرح */
+body.kp .kp-matn::before{
+  content:"متن الحديث";
+  display:block;
+  font-family:var(--font-ui);
+  font-size:var(--t-micro);
+  font-weight:700;
+  line-height:1.6;
+  color:var(--gold);
+  margin-block-end:var(--s1);
+}
+body.kp .kp-hsrc{ font-size:var(--t-small); color:var(--muted); margin:0 0 var(--s3); }
+body.kp .kp-hmean{ font-family:var(--font-read); font-size:var(--t-read); line-height:var(--lh-read); margin:0 0 var(--s3); }
+body.kp .kp-hnote{ font-size:var(--t-small); color:var(--muted); margin:0; }
+body.kp .kp-hnote a{ color:var(--brand); }
+
+/* ---------- 9. قوائم روابط ---------- */
+body.kp .kp-linklist{
+  display:grid; gap:0; grid-template-columns:1fr;
+  padding:0; margin:0; list-style:none;
+  border-block-start:1px solid var(--line-2);
+}
+@media (min-width:760px){ body.kp .kp-linklist.two{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--s6); } }
+body.kp .kp-linklist li{ border-block-end:1px solid var(--line-2); }
+body.kp .kp-linklist a{
+  display:flex; align-items:center; justify-content:space-between; gap:var(--s3);
+  padding:var(--s3) 0; font-size:var(--t-base); color:var(--ink); text-decoration:none;
+}
+body.kp .kp-linklist a::after{ content:"←"; color:var(--gold); font-size:var(--t-small); }
+body.kp .kp-linklist a:hover{ color:var(--brand); }
+
+/* ---------- 10. أزرار وأدوات ---------- */
+body.kp .kp-btn{
+  display:inline-flex; align-items:center; gap:var(--s2);
+  font:600 var(--t-small)/1.4 var(--font-ui);
+  padding:var(--s3) var(--s5); border-radius:var(--r-pill);
+  border:1px solid var(--brand); background:var(--brand); color:#fff;
+  text-decoration:none; cursor:pointer; min-height:44px;
+}
+body.kp .kp-btn.kp-ghost{ background:transparent; color:var(--brand); border-color:#cbd9d0; }
+body.kp .kp-btn.kp-ghost:hover{ background:var(--soft); }
+body.kp .kp-actions{ display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; }
+body.kp .kp-searchbar{ display:flex; gap:var(--s2); flex-wrap:wrap; margin-block:var(--s4); }
+body.kp .kp-searchbar input{
+  flex:1 1 260px; min-width:0; font:inherit; font-size:var(--t-base);
+  padding:var(--s3) var(--s4); border-radius:var(--r-sm);
+  border:1px solid #cfdcd3; background:#fff; color:var(--ink);
+}
+
+/* ---------- 11. شريط المشاركة (أسفل الصفحة، محايد) ---------- */
+body.kp .kp-share{
+  margin-block-start:var(--s8); padding-block-start:var(--s4);
+  border-block-start:1px solid var(--line-2);
+  display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center;
+  font-size:var(--t-small); color:var(--muted);
+}
+
+/* ---------- 12. ترويسة وتذييل الموقع: توحيد ---------- */
+body.kp .kbar a, body.kp .klinks a span, body.kp .ktools a span{ font-size:var(--t-small); }
+body.kp .kfeet :is(a,p,.kh-fh){ font-size:14.5px; line-height:1.85; }
+body.kp .kfeet .kh-fh{ font-size:var(--t-small); font-weight:700; color:var(--brand); }
+body.kp .kfootnav a{ font-size:14.5px; }
+
+/* ---------- 13. الجوال ---------- */
+@media (max-width:600px){
+  body.kp main,body.kp #main{ width:calc(100% - 24px); padding-block:var(--s5) var(--s7); }
+  body.kp .kp-section{ margin-block-start:var(--s7); }
+  body.kp .kp-card{ padding:var(--s4); }
+  body.kp .kp-page-head{ border-radius:var(--r-md); margin-block-end:var(--s6); }
+  body.kp .kp-matn{ padding:var(--s4); }
+}
+
+/* ---------- 14. الطباعة ---------- */
+@media print{
+  body.kp{ background:#fff; }
+  body.kp .kp-page-head{ background:#fff; color:#000; border:1px solid #ccc; }
+  body.kp .kp-page-head :is(h1,.kp-lead,.kp-eyebrow,.kp-meta){ color:#000; }
+  body.kp .kp-card{ break-inside:avoid; }
+}
+
+/* ---------- 15. ترويسة الصفحة على نمط الأبواب (.readhead) ---------- */
+body.kp main .readhead{
+  max-width:none;
+  margin:0 0 var(--s6);
+  border-radius:var(--r-lg);
+  padding:clamp(var(--s5),3.6vw,var(--s7)) clamp(var(--s4),3vw,var(--s6));
+  text-align:start;
+}
+body.kp main .readhead :is(h1){ font-family:var(--font-read); font-size:var(--t-display); line-height:1.3; max-width:34ch; margin-block:var(--s2) 0; }
+body.kp main .readhead :is(p,.kp-lead){ font-family:var(--font-read); font-size:var(--t-read); line-height:var(--lh-read); max-width:64ch; color:#eef2ea; }
+body.kp main .readhead .kp-eyebrow{ font-size:var(--t-micro); color:var(--band-soft); font-weight:700; }
+body.kp main .readhead .kp-meta{ color:#d8e3da; font-size:var(--t-small); }
+
+/* ---------- 16. لوحة (Panel) ---------- */
+body.kp .kp-panel{
+  background:var(--paper); border:1px solid var(--line-2);
+  border-radius:var(--r-md); padding:var(--s5);
+}
+body.kp .kp-panel.kp-dark{
+  background:var(--band); border-color:var(--band); color:#eef2ea;
+  display:flex; flex-wrap:wrap; gap:var(--s4); align-items:center; justify-content:space-between;
+}
+body.kp .kp-panel.kp-dark :is(h2,h3,strong){ color:#fffefa; }
+body.kp .kp-panel.kp-dark p{ color:#d8e3da; margin:0; }
+body.kp .kp-panel.kp-soft{ background:var(--soft); }
+
+/* ---------- 17. بلاطة رابط صغيرة (Tile) ---------- */
+body.kp .kp-tile{
+  display:flex; flex-direction:column; gap:var(--s1);
+  padding:var(--s4); border-radius:var(--r-sm);
+  background:var(--paper); border:1px solid var(--line-2);
+  text-decoration:none; color:var(--ink); min-width:0;
+}
+body.kp .kp-tile:hover{ border-color:var(--brand); }
+body.kp .kp-tile strong{ font-size:var(--t-base); color:var(--brand); font-weight:700; line-height:1.5; }
+body.kp .kp-tile small{ font-size:var(--t-small); color:var(--muted); line-height:1.6; }
+
+/* ---------- 18. شريط المشاركة الذي يحقنه site3.js ---------- */
+body.kp .kh-share-bar{
+  display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center;
+  background:transparent; border:0; box-shadow:none;
+  padding:var(--s3) 0 0; margin:0 0 var(--s5);
+  font-size:var(--t-small); color:var(--muted);
+}
+body.kp .readhead + .kh-share-bar{ margin-top:calc(-1 * var(--s4)); }
+body.kp .kh-share-bar :is(button,a){
+  font:600 13px/1.4 var(--font-ui) !important;
+  padding:5px 12px !important; border-radius:999px !important;
+  border:1px solid var(--line) !important; background:var(--paper) !important; color:var(--brand) !important;
+  min-height:0 !important; cursor:pointer;
+}
+body.kp .kh-share-bar :is(button,a):hover{ background:var(--soft) !important; }
+
+
+/* ---------- 19. عناصر مساندة ---------- */
+body.kp main.kp-read,body.kp #main.kp-read{ max-width:var(--w-read); }
+body.kp .kp-crumb{ font-size:var(--t-small); color:var(--muted); margin:0 0 var(--s4); display:flex; gap:var(--s2); align-items:center; }
+body.kp .kp-crumb a{ color:var(--muted); text-decoration:none; }
+body.kp .kp-crumb a:hover{ color:var(--brand); }
+@media (min-width:760px){ body.kp .kp-linklist.kp-two{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--s6); } }
+body.kp .kp-panel.kp-dark .kp-btn{ background:#d4a34b; border-color:#d4a34b; color:#11231d; }
+body.kp .kp-panel.kp-dark .kp-btn.kp-ghost{ background:transparent; border-color:rgba(255,255,255,.38); color:#fffefa; }
+body.kp .kp-panel.kp-dark h2{ font-size:var(--t-h3); }
+body.kp .kp-panel.kp-dark .kp-num{ color:#f4d286; }
+body.kp .kp-actions .kp-pill{ cursor:pointer; }
+body.kp .kp-card .kp-actions{ margin-block-start:auto; }
+
+/* ---------- 20. أزرار داخل الأشرطة الداكنة ---------- */
+body.kp .readhead .kp-btn.kp-ghost,
+body.kp .kp-panel.kp-dark .kp-btn.kp-ghost{
+  color:#fffefa !important; border-color:rgba(255,255,255,.42) !important; background:transparent !important;
+}
+body.kp .readhead .kp-btn.kp-ghost:hover,
+body.kp .kp-panel.kp-dark .kp-btn.kp-ghost:hover{ background:rgba(255,255,255,.12) !important; }
+body.kp .readhead .kp-searchbar input{ border-color:rgba(255,255,255,.5); background:#fff; }
+body.kp .readhead .kp-btn{ background:#d4a34b; border-color:#d4a34b; color:#11231d; }
+body.kp .readhead .kp-btn:hover{ background:#c8963e; border-color:#c8963e; }
+
+/* ---------- 21. ضبط نهائي لعرض شريط الترويسة ---------- */
+body.kp main .readhead,body.kp #main .readhead{
+  display:block !important; width:100% !important; max-width:none !important;
+  margin:0 0 var(--s6) !important;
+}
+
+/* =====================================================================
+   22. طبقة القفل (Lockdown) للصفحات القديمة بعد التحويل
+   تُستخدم مع body.kp.lock: تفرض مقياس الأحجام والخطوط على أي ترميز قديم
+   دون المساس بالتخطيط (الشبكات والخرائط والجداول تبقى كما هي).
+   ===================================================================== */
+body.kp.lock main :is(h1,h2,h3,h4,h5,h6){
+  font-family:var(--font-read) !important;
+  color:var(--ink) !important;
+  text-wrap:balance;
+  overflow-wrap:break-word;
+}
+body.kp.lock main h1{ font-size:var(--t-h1) !important; line-height:1.3 !important; font-weight:700 !important; }
+body.kp.lock main h2{ font-size:var(--t-h2) !important; line-height:1.35 !important; font-weight:700 !important; }
+body.kp.lock main h3{ font-size:var(--t-h3) !important; line-height:1.45 !important; font-weight:600 !important; }
+body.kp.lock main h4{ font-size:var(--t-h4) !important; line-height:1.5 !important; font-weight:600 !important; color:var(--brand) !important; }
+body.kp.lock main :is(p,li,dd,dt,td,th,figcaption){
+  font-family:var(--font-ui) !important;
+  font-size:var(--t-base) !important;
+  line-height:var(--lh-ui) !important;
+  color:var(--body) !important;
+}
+body.kp.lock main :is(small,figcaption,time){ font-size:var(--t-small) !important; color:var(--muted) !important; }
+body.kp.lock main :is(p,ul,ol,dl){ margin-block:0 var(--s3) !important; }
+body.kp.lock main :is(a){ color:var(--brand); }
+body.kp.lock main :is(strong,b){ font-weight:700 !important; color:var(--ink) !important; }
+/* النصوص الطويلة تأخذ عمود القراءة */
+body.kp.lock main :is(.kp-prose,.prose-block,.kp-sec,.kp-hadith){ max-width:var(--w-read); }
+/* استثناء: متن الحديث والشرح والقراءة الطويلة على خط القراءة ٢٠px/١٫٩ */
+body.kp.lock main :is(.kp-matn,.kp-hmean,.kp-prose,.kp-prose p,.prose-block p,blockquote,.matn-excerpt,.matnbox,.source-text,.qa-answer),
+body.kp.lock main .kp-matn :is(p,div,span){
+  font-family:var(--font-read) !important;
+  font-size:var(--t-read) !important;
+  line-height:var(--lh-read) !important;
+  color:#241f20 !important;
+}
+/* الملاحة والأزرار والتسميات الصغيرة تبقى على خط الواجهة الواضح */
+body.kp :is(.kp-pill,.kp-btn,.kp-tag,.kp-count,.kp-num,.kp-meta,.kp-eyebrow,.eyebrow,.kp-crumb,nav a,header a,header button,.kh-share-bar *){
+  font-family:var(--font-ui) !important;
+}
+/* الأقسام */
+body.kp.lock main > :is(section,article,nav,details){ margin-block:var(--s7) 0 !important; }
+body.kp.lock main > :is(section,article):first-of-type{ margin-block-start:0 !important; }
+/* البطاقات */
+body.kp.lock main :is(.kp-card){ padding:var(--s5) !important; gap:var(--s3) !important; }
+/* الأزرار والشرائح لا تصغر */
+body.kp.lock main :is(button,a.kp-pill,a.kp-cta,.kp-btn){ font-size:var(--t-small) !important; }
+body.kp.lock main :is(.kp-pill){ font-size:var(--t-micro) !important; }
+/* منع أي تجاوز أفقي */
+body.kp.lock main{ overflow-x:clip; }
+body.kp.lock main :is(img,svg,iframe,table,pre){ max-width:100% !important; }
+body.kp.lock main table{ width:100% !important; border-collapse:collapse; }
+body.kp.lock main :is(td,th){ padding:var(--s2) var(--s3) !important; border-bottom:1px solid var(--line-2); }
+
+/* ---------- 23. الأكورديون (details/summary) ---------- */
+body.kp details{
+  background:var(--paper); border:1px solid var(--line-2); border-radius:var(--r-md);
+  padding:var(--s4) var(--s5);
+}
+body.kp summary{
+  cursor:pointer; font:700 var(--t-base)/1.5 var(--font-ui); color:var(--brand);
+  list-style-position:inside;
+}
+body.kp details[open] summary{ margin-block-end:var(--s3); border-block-end:1px solid var(--line-2); padding-block-end:var(--s2); }
+body.kp summary::marker{ color:var(--gold); }
+
+/* ---------- 24. قواعد صفحات القفل: شريط داكن، فهارس، أزرار تصفية ---------- */
+body.kp.lock main .readhead :is(h1,h2,h3,strong,div){ color:#fffefa !important; }
+body.kp.lock main .readhead p{ color:#e7eee9 !important; }
+body.kp.lock main .readhead > span:first-child{ color:var(--band-soft) !important; font-weight:700 !important; font-size:var(--t-micro) !important; }
+body.kp.lock main .readhead :is(span,small){ color:#dfe8e2 !important; }
+
+/* فهرس الحديث والبطاقات داخل الشبكات */
+body.kp.lock main .kp-grid > a{
+  display:flex; flex-direction:column; gap:var(--s1);
+  padding:var(--s4); background:var(--paper); border:1px solid var(--line-2);
+  border-radius:var(--r-sm); text-decoration:none;
+}
+body.kp.lock main .kp-grid > a:hover{ border-color:var(--brand); }
+body.kp.lock main .kp-grid > a small{ font-size:var(--t-micro) !important; color:var(--gold) !important; font-weight:700 !important; }
+body.kp.lock main .kp-grid > a b{ font-size:var(--t-base) !important; color:var(--brand) !important; font-weight:700 !important; line-height:1.5 !important; }
+body.kp.lock main .kp-grid > a span{
+  font-size:var(--t-small) !important; color:var(--muted) !important; line-height:1.65 !important;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+body.kp.lock main .kp-card > strong{ font-size:var(--t-base) !important; color:var(--brand) !important; }
+body.kp.lock main .kp-card > span{ font-size:var(--t-small) !important; color:var(--muted) !important; }
+
+/* أزرار التصفية */
+body.kp.lock main :is(#hd-topics,[role="group"][aria-label*="تصفية"]){
+  display:flex; flex-wrap:wrap; gap:var(--s2); margin-block:var(--s4);
+}
+body.kp.lock main :is(#hd-topics,[role="group"][aria-label*="تصفية"]) button{
+  font:600 13px/1.4 var(--font-ui) !important; padding:6px 12px; border-radius:999px;
+  border:1px solid var(--line); background:var(--paper); color:var(--brand); cursor:pointer;
+}
+
+/* قوائم الفهرس داخل الأقسام */
+body.kp.lock main nav :is(ol,ul){ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr; }
+@media (min-width:760px){ body.kp.lock main nav :is(ol,ul){ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--s6); } }
+body.kp.lock main nav li{ border-block-end:1px solid var(--line-2); }
+body.kp.lock main nav li a{ display:block; padding:var(--s3) 0; font-size:var(--t-base) !important; color:var(--ink); text-decoration:none; }
+body.kp.lock main nav li a:hover{ color:var(--brand); }
+body.kp.lock main nav h2{ margin-block-end:var(--s2) !important; }
+
+/* ---------- 25. تصحيحات صغيرة ---------- */
+body.kp.lock main .kp-grid > a{ text-align:start; }
+body.kp.lock main .readhead strong{ margin-inline-end:var(--s1); }
+body.kp.lock main .readhead > div > div{ display:flex; gap:var(--s1); align-items:baseline; justify-content:flex-start; }
+body.kp.lock main .kp-grid > a b{ text-align:start; }
+
+/* ---------- 26. جوال: وحدات day-life تتراكم عموديًا بدل صف يضغط البطاقات ---------- */
+@media (max-width:640px){
+  body.kp.lock main section.unit{ display:block !important; }
+  body.kp.lock main section.unit > *{ width:auto !important; max-width:none !important; }
+}
