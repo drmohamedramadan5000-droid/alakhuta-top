@@ -1,0 +1,148 @@
+/* =====================================================================
+   خُطى — طبقة إصلاح الخط للصفحات الحيّة
+   ٢٦ ديسمبر ٢٠٢٦ · قواعد إضافية فقط: لا تحذف ولا تخفي شيئًا، ولا تلمس التخطيط.
+   تُحمَّل بعد bundle الموقع: <link rel="stylesheet" href="/kh-type-fix.css"/>
+   ===================================================================== */
+:root{
+  --kh-read:'KhutaText','Amiri','Noto Naskh Arabic',serif;
+  --kh-ui:'KhutaUI','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+/* ---------- ١) صفحات الحديث /h/* — الشرح كان ١٢٫٥px ---------- */
+article.hadith p.note,article.hadith .note{
+  font-family:var(--kh-read) !important;
+  font-size:17px !important;
+  line-height:1.85 !important;
+}
+article.hadith .matn{ font-size:20px !important; line-height:1.9 !important; }
+main.hd :is(h1,h2,h3,h4,p,li,blockquote){ font-family:var(--kh-read) !important; }
+
+/* ---------- ٢) فقرات القراءة في الصفحات المحوّلة (يوم-life / السنن / غيرها) ---------- */
+body.kp main .kp-learning :is(p,li){
+  font-family:var(--kh-read) !important;
+  font-size:20px !important;
+  line-height:1.9 !important;
+}
+body.kp main :is(p.kp-lead,p.kp-note,p.kp-p,p.kp-hnote,p.kp-hmean){
+  font-family:var(--kh-read) !important;
+  font-size:20px !important;
+  line-height:1.9 !important;
+}
+
+/* ---------- ٣) صفحات القراءة /reading/* — كانت ٢٤px وفقرات ملزوقة ---------- */
+article.paper .para p,article.paper .para li{
+  font-family:var(--kh-read) !important;
+  font-size:20px !important;
+  line-height:1.9 !important;
+}
+article.paper .para p + p{ margin-top:.85em !important; }
+article.paper :is(h1,h2,h3,h4,p,li,blockquote){ font-family:var(--kh-read) !important; }
+
+/* ---------- ٤) /videos — ٣ عائلات خطوط وحجم بيتغيّر بين الموبايل والديسكتوب ---------- */
+body.page-videos main :is(p,li,blockquote){
+  font-family:var(--kh-read) !important;
+  font-size:20px !important;
+  line-height:1.9 !important;
+}
+body.page-videos main :is(h1,h2,h3,h4){ font-family:var(--kh-read) !important; }
+body.page-videos :is(.kh-vsub,.pagehead-inner p,.note.box p,.kv,time,small,figcaption){
+  font-family:var(--kh-ui) !important;
+}
+
+/* ---------- ٥) /progress — خط Noto ثالث + عناوين أصغر من المتن ---------- */
+body.k8 .khp-wrap :is(p,span,strong,em,a){ font-family:var(--kh-ui) !important; }
+body.k8 .khp-wrap :is(h1,h2,h3){ font-family:var(--kh-read) !important; }
+body.k8 .khp-wrap :is(h2,h3){ font-size:20px !important; line-height:1.6 !important; }
+
+/* ---------- ٦) /academy — فقرات متلاصقة بدون فاصل ---------- */
+body.k8 main .section3 p + p{ margin-top:.85em !important; }
+
+/* ---------- ٧) تسميات صغيرة جدًا في الصفحات دي ---------- */
+body.page-videos :is(small,.kv,time),article.hadith :is(.src,.ref,footer){
+  font-family:var(--kh-ui) !important;
+  font-size:14px !important;
+}
+
+/* ---------- ٨) الوضع الليلي: أسطح صفحات /h/* و/reading/* ---------- */
+html[data-theme="dark"] article.hadith .matn{
+  background:#132621 !important;
+  border-color:#27463e !important;
+  color:#eaf5ef !important;
+}
+html[data-theme="dark"] article.hadith .matn *{ color:#eaf5ef !important; }
+html[data-theme="dark"] article.hadith :is(.matn-card,.hcard,.box,.card){ background:#132621 !important; border-color:#27463e !important; }
+html[data-theme="dark"] article.hadith button{ background:#182b25 !important; color:#cfe0d8 !important; border-color:#3a5c50 !important; }
+
+html[data-theme="dark"] article.paper{
+  background:#132621 !important;
+  border-color:#27463e !important;
+  color:#cfe0d8 !important;
+}
+html[data-theme="dark"] article.paper :is(p,li,dd,dt,div.para,td,blockquote,dl){ color:#cfe0d8 !important; }
+html[data-theme="dark"] article.paper :is(h1,h2,h3,h4){ color:#eaf5ef !important; }
+html[data-theme="dark"] article.paper :is(a,.cite,.book,em){ color:#a8e0c8 !important; }
+
+html[data-theme="dark"] footer.kfeet :is(span,strong,div,p,a){ color:#cfe0d8 !important; }
+html[data-theme="dark"] footer.kfeet strong{ color:#a8e0c8 !important; }
+
+/* ---------- ٩) ترويسات أعمدة الفوتر: لون الوضع الليلي كان بيتسرّب للنهاري ---------- */
+html:not([data-theme="dark"]) .kh-fcol .kh-fh,
+html:not([data-theme="dark"]) .kh-fcol h3{ color:#0b493e !important; }
+
+/* ---------- ١٠) تسلسل العناوين: مفيش عنوان أصغر من المتن ----------
+   المتن ٢٠px، فالعناوين: h2 ≥ ٢٢px، h3 ≥ ٢١px (وديسكتوب: ٢٤ / ٢٢).
+   حجم فقط — مفيش تغيير في الألوان أو المسافات أو التخطيط. */
+main.v3-wrap .v4-topic-box :is(h2,h3){ font-size:22px !important; line-height:1.45 !important; }
+.kh-vcard-body :is(h2,h3){ font-size:21px !important; line-height:1.45 !important; }
+body.k8 .khp-wrap :is(h2,h3){ font-size:22px !important; line-height:1.45 !important; }
+.kh-w6-card :is(h2,h3){ font-size:21px !important; line-height:1.45 !important; }
+main.hd article.hadith :is(h2,h3){ font-size:20px !important; line-height:1.55 !important; }
+@media (min-width:900px){
+  main.v3-wrap .v4-topic-box :is(h2,h3){ font-size:24px !important; }
+  .kh-vcard-body :is(h2,h3){ font-size:22px !important; }
+  body.k8 .khp-wrap :is(h2,h3){ font-size:24px !important; }
+  .kh-w6-card :is(h2,h3){ font-size:22px !important; }
+  main.hd article.hadith :is(h2,h3){ font-size:22px !important; }
+}
+
+/* ============================================================
+   بلوك ١١ — إصلاح التباين (الوضع الليلي أساسًا + عنصران نهاريان)
+   إضافة فوق البلوكات ١–١٠ فقط، بدون أي حذف أو تعديل عليها.
+   كل القواعد مقيّدة بـ html[data-theme="dark"] إلا ما نُصّ عليه.
+   ============================================================ */
+
+/* ١١.١ شارة حالة الوحدة (مفتوح/مكتمل) — كانت أخضر غامق على بطاقة غامقة (2.30:1)، ١٢٧ عنصرًا */
+html[data-theme="dark"] .unit-state{color:#9FE0C6!important}
+
+/* ١١.٢ لوح «دليل الدراسة السريع» — خلفيته gradient فاتح مثبّت inline في الـHTML،
+   فالوضع الليلي كان يقلب نصّه للفاتح ويترك اللوح فاتحًا (العنوان شبه مخفي). */
+html[data-theme="dark"] #v6-study-guide{
+  background:linear-gradient(135deg,#152420,#1B2B27)!important;
+  border-color:#33504A!important;box-shadow:none!important}
+/* وبطاقاته الأربع داخله كانت #fff صلبة مع نص وصفي فاتح بالوراثة (1.11:1) */
+html[data-theme="dark"] #v6-study-guide div[style*="minmax(210px,1fr)"] > div[style*="background:#fff"]{
+  background:#192B29!important;border-color:#33504A!important;color:#EDF3EF!important}
+html[data-theme="dark"] #v6-study-guide div[style*="minmax(210px,1fr)"] > div[style*="background:#fff"] strong{color:#9FE0C6!important}
+/* النصوص المكتوبة inline بأخضر غامق داخل اللوح */
+html[data-theme="dark"] #v6-study-guide [style*="color:#0b493e"],
+html[data-theme="dark"] #v6-study-guide [style*="color:#3d554b"]{color:#DCE9E3!important}
+
+/* ١١.٣ قسم اختبار تحديد المستوى (#v8-placement) — خلفية #fffefa ثابتة،
+   والعنوان والنص كانا فاتحين عليها (1.11 / 1.19:1) */
+html[data-theme="dark"] #v8-placement{
+  background:#192B29!important;border-color:#33504A!important;box-shadow:none!important}
+html[data-theme="dark"] #v8-placement :is(h2,h3,p,li){color:#EDF3EF!important}
+html[data-theme="dark"] #v8-placement [style*="color:#0b493e"],
+html[data-theme="dark"] #v8-placement [style*="color:#3d554b"]{color:#DCE9E3!important}
+
+/* ١١.٤ شارة «🎬 شرح مرئي + قراءة موثّقة» — أبيض على #c98a2c (2.93:1) */
+section.kh-vid-box > span[style*="c98a2c"]{background:#9A6612!important}
+
+/* ١١.٥ زر «🎯 ابدأ اختبار تحديد المستوى» — أبيض على #b87e22 (3.47:1) */
+#v8-pl-toggle{background:#9A6612!important}
+
+/* ١١.٦ الشرائح الفاتحة (#f5faf7 / #e6f4ed) داخل الألواح الليلية تبقى بنصّها الغامق */
+html[data-theme="dark"] :is(#v8-placement,#v6-study-guide) [style*="background:#f5faf7"],
+html[data-theme="dark"] :is(#v8-placement,#v6-study-guide) [style*="background:#f5faf7"] *,
+html[data-theme="dark"] :is(#v8-placement,#v6-study-guide) [style*="background:#e6f4ed"],
+html[data-theme="dark"] :is(#v8-placement,#v6-study-guide) [style*="background:#e6f4ed"] *{color:#0B493E!important}
