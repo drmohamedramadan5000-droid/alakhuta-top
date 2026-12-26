@@ -1,3 +1,5 @@
+if(document.getElementById('kh-t1-native-vid')||document.getElementById('kh-ac-promo-vid')){/* native video already rendered */}
+else{
 "use strict";
 /* Khuta Academy Video Player:
    - Mounts Academy Promo Video + Track 1 Video Lessons Showcase on /academy
@@ -90,3 +92,5 @@ html[data-theme="dark"] .kh-vid-soon{background:#132621!important;border-color:#
     if (rh) rh.after(note);
   }
 })();
+
+}
