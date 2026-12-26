@@ -62,3 +62,29 @@ body.page-videos :is(small,.kv,time),article.hadith :is(.src,.ref,footer){
   font-family:var(--kh-ui) !important;
   font-size:14px !important;
 }
+
+/* ---------- ٨) الوضع الليلي: أسطح صفحات /h/* و/reading/* ---------- */
+html[data-theme="dark"] article.hadith .matn{
+  background:#132621 !important;
+  border-color:#27463e !important;
+  color:#eaf5ef !important;
+}
+html[data-theme="dark"] article.hadith .matn *{ color:#eaf5ef !important; }
+html[data-theme="dark"] article.hadith :is(.matn-card,.hcard,.box,.card){ background:#132621 !important; border-color:#27463e !important; }
+html[data-theme="dark"] article.hadith button{ background:#182b25 !important; color:#cfe0d8 !important; border-color:#3a5c50 !important; }
+
+html[data-theme="dark"] article.paper{
+  background:#132621 !important;
+  border-color:#27463e !important;
+  color:#cfe0d8 !important;
+}
+html[data-theme="dark"] article.paper :is(p,li,dd,dt,div.para,td,blockquote,dl){ color:#cfe0d8 !important; }
+html[data-theme="dark"] article.paper :is(h1,h2,h3,h4){ color:#eaf5ef !important; }
+html[data-theme="dark"] article.paper :is(a,.cite,.book,em){ color:#a8e0c8 !important; }
+
+html[data-theme="dark"] footer.kfeet :is(span,strong,div,p,a){ color:#cfe0d8 !important; }
+html[data-theme="dark"] footer.kfeet strong{ color:#a8e0c8 !important; }
+
+/* ---------- ٩) ترويسات أعمدة الفوتر: لون الوضع الليلي كان بيتسرّب للنهاري ---------- */
+html:not([data-theme="dark"]) .kh-fcol .kh-fh,
+html:not([data-theme="dark"]) .kh-fcol h3{ color:#0b493e !important; }
