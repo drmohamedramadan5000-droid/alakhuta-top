@@ -92,3 +92,6 @@
 .hf-hcard p{font-size:18px;line-height:1.95}
 .hf-q blockquote{font-size:20px;line-height:2.1}
 .hf-pn strong{font-size:18px}
+.hf-badge-link{text-decoration:none}
+.hf-hlink{color:#14594C;text-decoration:none;font-weight:600;margin-inline-start:.35rem}
+.hf-hlink:hover{text-decoration:underline}
