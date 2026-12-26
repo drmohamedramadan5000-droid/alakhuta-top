@@ -54,7 +54,7 @@ html[data-theme="dark"] .kh-vid-soon{background:#132621!important;border-color:#
       <span style="display:inline-block;padding:.18rem .72rem;border-radius:999px;background:#c98a2c;color:#fff;font-size:.8rem;font-weight:800">🎬 شرح مرئي + قراءة موثّقة · مضبوط التشكيل وبلا موسيقى</span>
       <h2>شاهد تعريف الأكاديمية + فيديوهات شرح المسار الأول (${ar(t1List.length)} فيديو جاهز)</h2>
       <p>لمن يفضّل المشاهدة والفهم المرئي قبل القراءة والاختبار: شاهد الفيديو التعريفي للأكاديمية، أو ادخل مباشرة على أي درس من المسار التأسيسي «ما لا يسع المسلم جهله» لتجد فيديو الشرح جاهزًا داخل الدرس.</p>
-      ${mf.academyPromo ? `<div class="kh-vid-frame">${renderMedia(mf.academyPromo)}</div>` : ""}
+      ${(mf.academyPromo && !document.getElementById("kh-ac-promo-vid")) ? `<div class="kh-vid-frame kh-vid-frame-promo">${renderMedia(mf.academyPromo)}</div>` : ""}
       ${t1List.length ? `<div class="kh-vid-grid">${t1List.map(v => `
         <a class="kh-vid-tile" href="/${v.slug}">
           <strong>▶ الدرس ${ar(v.order)}: ${v.title}</strong>
@@ -62,6 +62,16 @@ html[data-theme="dark"] .kh-vid-soon{background:#132621!important;border-color:#
         </a>`).join("")}</div>` : ""}`;
     const hero = main.querySelector(".v3-hero, .hero, .readhead, h1");
     if (hero) hero.after(sec); else main.prepend(sec);
+    const dropDupPromo = () => {
+      if (document.getElementById("kh-ac-promo-vid")) {
+        const f = sec.querySelector(".kh-vid-frame-promo");
+        if (f) f.remove();
+      }
+    };
+    dropDupPromo();
+    setTimeout(dropDupPromo, 600);
+    setTimeout(dropDupPromo, 1800);
+    setTimeout(dropDupPromo, 3500);
     return;
   }
 
