@@ -1,4 +1,4 @@
-const CACHE_KEY = 'khuta-static-122';
+const CACHE_KEY = 'khuta-static-123';
 const PRECACHE_URLS = [
   '/',
   '/offline.html',
@@ -6,7 +6,10 @@ const PRECACHE_URLS = [
   '/v8/logo.svg',
   '/assets/js/site3-v18.js',
   '/favourites-unify.js?v=1',
-  '/assets/js/essentials-quiz.js?v=2',
+  '/assets/js/essentials-quiz-v3.js',
+  '/assets/js/academy-ui-v1.js',
+  '/assets/js/academy-v8.js',
+  '/assets/js/visitor-counter-v9.js',
   '/assets/js/share-card-v1.js',
   '/assets/js/sections-drilldown-v5.js'
 ];
