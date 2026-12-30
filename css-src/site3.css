@@ -1188,3 +1188,110 @@ html[data-theme="dark"] .uh-sources{background:#13231e;border-color:#244138}
 .uh-ref-btn:hover{filter:brightness(1.06)}
 html[data-theme="dark"] .uh-ref-banner{background:linear-gradient(135deg,#12392f,#1a5143);border:1px solid #2b6b59}
 
+/* === Essentials Pillar («ما لا يسع المسلم جهله») — Modern Cards & Accessible Quiz Forms === */
+.ess-hub-banner{margin:1.35rem auto 1.65rem;padding:1.4rem 1.5rem;border-radius:20px;background:linear-gradient(135deg,#0b493c,#136150);color:#fff;border:1.5px solid #c9963b;box-shadow:0 12px 30px rgba(11,73,60,.14)}
+.ess-hub-banner .ess-kicker{display:inline-block;padding:.2rem .75rem;border-radius:999px;background:rgba(243,210,133,.22);color:#f7df9c;font-size:.8rem;font-weight:800;margin-bottom:.45rem}
+.ess-hub-banner h2{margin:0 0 .4rem;font-family:'Amiri',serif;font-size:1.65rem;color:#fff;line-height:1.4}
+.ess-hub-banner>p{margin:0 0 1rem;color:#e6f4ee;font-size:.96rem;line-height:1.8;max-width:72ch}
+.ess-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.85rem;margin-top:.8rem}
+.ess-card{container-type:inline-size;position:relative;display:flex;flex-direction:column;gap:.45rem;padding:1rem 1.1rem;border-radius:15px;background:#fffefa;color:#142a22;border:1.5px solid #cfe0d6;box-shadow:0 4px 14px rgba(11,73,60,.06);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.ess-card:has(a.card-link:hover){transform:translateY(-2px);border-color:#0d5042;box-shadow:0 10px 24px rgba(11,73,60,.13)}
+.ess-card:has(a.card-link:focus-visible){outline:3px solid #c9963b;outline-offset:2px}
+.ess-card a.card-link{color:#0b493c;text-decoration:none;font-family:'Amiri',serif;font-size:1.2rem;font-weight:700;line-height:1.4}
+.ess-card a.card-link:focus-visible{outline:none}
+.ess-card a.card-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.ess-card a:not(.card-link),.ess-card button{position:relative;z-index:1}
+.ess-card header{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.ess-card h3,.ess-card h2{margin:0;font-size:1.18rem;line-height:1.4}
+.ess-card>p{margin:0;color:#425b51;font-size:.89rem;line-height:1.7}
+.ess-card>div[data-ess-group]{margin-top:auto;padding-top:.35rem}
+.ess-card>div[data-ess-group]+footer{margin-top:0}
+.ess-card footer{margin-top:auto;padding-top:.45rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.82rem;color:#0d5042;font-weight:700}
+.ess-icon{font-size:1.4rem;line-height:1}
+.ess-badge{display:inline-block;padding:.15rem .6rem;border-radius:999px;background:#e6f4ed;color:#0d5042;font-size:.76rem;font-weight:800;white-space:nowrap}
+.ess-badge.is-pass{background:#1b8354;color:#fff}
+.ess-badge.is-try{background:#fff3d6;color:#7a4d09}
+.ess-hub-cta{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;padding:.68rem 1.35rem;border-radius:999px;background:#f3cf80;color:#14261f!important;font-weight:800;text-decoration:none;font-size:.95rem}
+.ess-hub-cta:hover{background:#f7df9c}
+.ess-prog-box{margin:1.1rem 0;padding:1rem 1.2rem;border-radius:15px;background:#f5faf7;border:1.5px solid #cfe0d6;color:#142a22}
+.ess-prog-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ess-prog-info{font-size:.92rem;font-weight:700;color:#0d5042}
+.ess-prog-bar{width:100%;height:12px;accent-color:#0d5042;border-radius:999px;overflow:hidden;display:block}
+.ess-resume{display:inline-block;margin-top:.55rem;color:#0d5042;font-weight:800;font-size:.88rem;text-decoration:none}
+.ess-hub-wrap{max-width:1060px;margin:0 auto;padding:1rem}
+.ess-cross{margin:1.6rem 0;padding:1.1rem 1.25rem;border-radius:15px;background:#fbfaf5;border:1px solid #d9d3be}
+.ess-cross h2{margin:0 0 .6rem;font-family:'Amiri',serif;font-size:1.3rem;color:#0b493c}
+.ess-cross-links{display:flex;flex-wrap:wrap;gap:.5rem}
+.ess-cross-links a{padding:.42rem .9rem;border-radius:999px;border:1.5px solid #0d5042;color:#0d5042;text-decoration:none;font-weight:700;font-size:.86rem;background:#fff}
+.ess-cross-links a:hover{background:#0d5042;color:#fff}
+
+/* Accessible 5-question choice-card quiz with accent-color + @supports not fallback */
+.ess-quiz-sec{margin:2rem 0 1.5rem;padding:1.35rem 1.45rem;border-radius:18px;background:#fffefa;border:1.5px solid #c9dfd3;box-shadow:0 6px 20px rgba(11,73,60,.06);color-scheme:light}
+.ess-quiz-sec h2{margin:0 0 .35rem;font-family:'Amiri',serif;font-size:1.5rem;color:#0b493c}
+.ess-quiz-sec>p{margin:0 0 1rem;color:#425b51;font-size:.93rem;line-height:1.7}
+.ess-quiz{accent-color:#0d5042}
+.ess-quiz fieldset{border:1.5px solid #d8e5de;border-radius:14px;padding:1rem 1.1rem;margin:0 0 1rem;background:#fafdfb}
+.ess-quiz fieldset[data-result="pass"]{border-color:#1b8354;background:#f2fbf6}
+.ess-quiz fieldset[data-result="review"]{border-color:#b87e22;background:#fffaf0}
+.ess-quiz legend{font-weight:800;color:#0b493c;font-size:1rem;line-height:1.65;padding:0 .35rem}
+.ess-opts{display:grid;gap:.5rem;margin-top:.65rem}
+.ess-opt{position:relative;display:flex;align-items:flex-start;gap:.6rem;padding:.65rem .85rem;border-radius:11px;border:2px solid #d7e4dd;background:#fff;cursor:pointer;line-height:1.6;font-size:.94rem;color:#183028;transition:border-color .14s ease,background-color .14s ease}
+.ess-opt:hover{border-color:#74aa97;background:#f4fbf7}
+.ess-opt:has(> :checked){border-color:#0d5042;background:#eaf6f0;box-shadow:0 0 0 1px #0d5042}
+.ess-opt input[type="radio"]{margin-top:.28rem;flex:0 0 auto;width:1.1rem;height:1.1rem;accent-color:#0d5042}
+@supports not (accent-color:#0d5042){
+  .ess-opt input[type="radio"]{position:absolute!important;clip-path:inset(50%)!important;overflow:hidden!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;white-space:nowrap!important}
+  .ess-opt{padding-right:2.2rem}
+  .ess-opt input[type="radio"]+span::before{content:"";position:absolute;right:.7rem;top:.85rem;width:1.05rem;height:1.05rem;border-radius:50%;border:2px solid #5f7a70;background:#fff;box-sizing:border-box}
+  .ess-opt input[type="radio"]:checked+span::before{border-color:#0d5042;background:radial-gradient(#0d5042 0 46%,transparent 50%)}
+  .ess-opt input[type="radio"]:focus-visible+span::before{outline:3px solid #c9963b;outline-offset:2px}
+  .ess-prog-bar{-webkit-appearance:none;appearance:none;border:none;background:#dce6e0}
+  .ess-prog-bar::-webkit-progress-bar{background:#dce6e0;border-radius:999px}
+  .ess-prog-bar::-webkit-progress-value{background:#0d5042;border-radius:999px}
+  .ess-prog-bar::-moz-progress-bar{background:#0d5042;border-radius:999px}
+}
+.ess-fb{margin:.75rem 0 0;padding:.65rem .85rem;border-radius:10px;background:#fff;border-right:4px solid #0d5042;font-size:.89rem;line-height:1.75;color:#1b332b}
+.ess-quiz fieldset[data-result="review"] .ess-fb{border-right-color:#b87e22}
+.ess-fb-src{color:#496459;font-size:.82rem}
+.ess-quiz-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.85rem}
+.ess-submit-btn{padding:.7rem 1.45rem;border:0;border-radius:999px;background:#0d5042;color:#fff;font:inherit;font-weight:800;font-size:.96rem;cursor:pointer}
+.ess-submit-btn:hover{background:#083a31}
+.ess-retry{padding:.65rem 1.25rem;border:1.5px solid #0d5042;border-radius:999px;background:#fff;color:#0d5042;font:inherit;font-weight:800;cursor:pointer}
+.ess-outcome{margin-top:1rem;padding:1rem 1.15rem;border-radius:14px;line-height:1.8;font-size:.95rem}
+.ess-outcome.is-pass{background:#eaf7f0;border:1.5px solid #1b8354;color:#0d462e}
+.ess-outcome.is-fail{background:#fff8e8;border:1.5px solid #c9963b;color:#5a3b08}
+.ess-next-btn{display:inline-block;margin-top:.65rem;padding:.6rem 1.25rem;border-radius:999px;background:#0d5042;color:#fff!important;text-decoration:none;font-weight:800}
+.ess-pn-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;margin:1.5rem 0 2rem;padding-top:1rem;border-top:1px solid #d5e2db}
+.ess-pn-nav a{padding:.6rem 1.15rem;border-radius:999px;border:1.5px solid #0d5042;color:#0d5042;text-decoration:none;font-weight:700;font-size:.9rem;background:#fff}
+.ess-pn-nav a:hover{background:#0d5042;color:#fff}
+
+/* Dark mode */
+html[data-theme="dark"] .ess-hub-banner{background:linear-gradient(135deg,#0f332a,#174a3c);border-color:#c9963b}
+html[data-theme="dark"] .ess-card{background:#132520;border-color:#284a3f;color:#e3f1eb}
+html[data-theme="dark"] .ess-card a.card-link{color:#9ce3ca}
+html[data-theme="dark"] .ess-card>p{color:#bdd6cc}
+html[data-theme="dark"] .ess-card footer{color:#8be4c5}
+html[data-theme="dark"] .ess-badge{background:#1d3b31;color:#9ce3ca}
+html[data-theme="dark"] .ess-badge.is-pass{background:#1b8354;color:#fff}
+html[data-theme="dark"] .ess-badge.is-try{background:#3c2f14;color:#f3cf80}
+html[data-theme="dark"] .ess-prog-box,html[data-theme="dark"] .ess-cross{background:#142822;border-color:#284a3f;color:#e3f1eb}
+html[data-theme="dark"] .ess-prog-info,html[data-theme="dark"] .ess-resume,html[data-theme="dark"] .ess-cross h2{color:#8be4c5}
+html[data-theme="dark"] .ess-prog-bar{accent-color:#72d6b4}
+html[data-theme="dark"] .ess-cross-links a,html[data-theme="dark"] .ess-pn-nav a{background:#172e27;border-color:#3a6b5b;color:#9ce3ca}
+html[data-theme="dark"] .ess-quiz-sec{background:#11221d;border-color:#284a3f;color:#e3f1eb;color-scheme:dark}
+html[data-theme="dark"] .ess-quiz-sec h2,html[data-theme="dark"] .ess-quiz legend{color:#9ce3ca}
+html[data-theme="dark"] .ess-quiz-sec>p{color:#bdd6cc}
+html[data-theme="dark"] .ess-quiz{accent-color:#72d6b4}
+html[data-theme="dark"] .ess-quiz fieldset{background:#152923;border-color:#2b4f43}
+html[data-theme="dark"] .ess-quiz fieldset[data-result="pass"]{background:#123326;border-color:#2ba56d}
+html[data-theme="dark"] .ess-quiz fieldset[data-result="review"]{background:#312611;border-color:#c9963b}
+html[data-theme="dark"] .ess-opt{background:#183029;border-color:#2d5447;color:#e6f3ed}
+html[data-theme="dark"] .ess-opt:has(> :checked){background:#1d4236;border-color:#72d6b4;box-shadow:0 0 0 1px #72d6b4}
+html[data-theme="dark"] .ess-opt input[type="radio"]{accent-color:#72d6b4}
+html[data-theme="dark"] .ess-fb{background:#12241f;color:#e3f1eb}
+html[data-theme="dark"] .ess-fb-src{color:#a8c7bb}
+html[data-theme="dark"] .ess-retry{background:#172e27;border-color:#72d6b4;color:#9ce3ca}
+html[data-theme="dark"] .ess-outcome.is-pass{background:#123326;border-color:#2ba56d;color:#c9f2de}
+html[data-theme="dark"] .ess-outcome.is-fail{background:#312611;border-color:#c9963b;color:#f7df9c}
+html[data-theme="dark"] .ess-pn-nav{border-top-color:#284a3f}
+
