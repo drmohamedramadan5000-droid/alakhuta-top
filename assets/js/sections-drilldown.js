@@ -13,9 +13,9 @@
   if (!app) return;
 
   var DATA_URLS = {
-    'how-he-treated-them': '/data/how-he-treated-them/v2/index.json',
-    'day-life': '/data/day-life/v2/index.json',
-    'sunan-adhkar': '/data/sunan-adhkar/index.json'
+    'how-he-treated-them': '/data/how-he-treated-them/v3/index.json',
+    'day-life': '/data/day-life/v3/index.json',
+    'sunan-adhkar': '/data/sunan-adhkar/v3/index.json'
   };
   var dataUrl = DATA_URLS[hub];
   if (!dataUrl) return;

@@ -1,13 +1,13 @@
-const CACHE_KEY = 'khuta-static-117';
+const CACHE_KEY = 'khuta-static-118';
 const PRECACHE_URLS = [
   '/',
   '/offline.html',
-  '/assets/bundle-9ab633f0.css?v=7',
+  '/assets/bundle-kh7a9c2e.css',
   '/v8/logo.svg',
-  '/site3.js?v=16',
+  '/assets/js/site3-v16.js',
   '/favourites-unify.js?v=1',
   '/assets/js/essentials-quiz.js?v=2',
-  '/assets/js/sections-drilldown.js?v=2'
+  '/assets/js/sections-drilldown-v3.js'
 ];
 
 self.addEventListener('install', event => {
