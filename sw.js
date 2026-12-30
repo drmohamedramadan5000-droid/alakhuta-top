@@ -1,10 +1,10 @@
-const CACHE_KEY = 'khuta-static-119';
+const CACHE_KEY = 'khuta-static-120';
 const PRECACHE_URLS = [
   '/',
   '/offline.html',
   '/assets/bundle-kh9b4d1f.css',
   '/v8/logo.svg',
-  '/assets/js/site3-v17.js',
+  '/assets/js/site3-v18.js',
   '/favourites-unify.js?v=1',
   '/assets/js/essentials-quiz.js?v=2',
   '/assets/js/share-card-v1.js',

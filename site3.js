@@ -138,6 +138,17 @@
   const pathSlug=(location.pathname.split("/").pop()||"").replace(/\.html$/i,"");
   const skipShareBar=new Set(["","index","search","login","progress","attempts","settings","guardian","favourites","certificate","report","404","stats","daily","quote-studio","quiz-2min","flashcards","plans","family-tree"]);
 
+  function handleShareAction(act,btn){
+    const h1=document.querySelector("h1");
+    const sTitle=(h1?h1.textContent.trim():document.title).replace(/\s+/g," ");
+    const meta={title:sTitle,url:location.href,section:location.pathname.split("/")[1]||"home",itemId:location.hash.replace(/^#/,"")||location.pathname,path:location.pathname+location.hash};
+    if(act==="wa"){ if(window.KhutaShare) window.KhutaShare.shareWhatsApp(meta); else openShare("wa"); }
+    else if(act==="fb"){ if(window.KhutaShare) window.KhutaShare.shareFacebook(meta); else window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(location.href),"_blank","noopener,noreferrer,width=640,height=520"); }
+    else if(act==="ig"){ const qEl=document.querySelector(".hmatn,.kh-dlg-dhikr,.kh-dlg-matn,blockquote,.qa-answer p,meta[name='description']"); const qt=qEl?(qEl.textContent||qEl.getAttribute("content")||"").trim().slice(0,260):""; if(window.KhutaShare) window.KhutaShare.shareInstagramCard({...meta,badge:"على خُطى الحبيب المصطفى ﷺ",quote:qt},btn); else openShare("wa"); }
+    else if(act==="tg"){ if(window.KhutaShare) window.KhutaShare.shareTelegram(meta); else openShare("tg"); }
+    else if(act==="copy"){ if(window.KhutaShare) window.KhutaShare.track("share","copy",meta); copyLink(btn); }
+  }
+
   if(study && !isFormPage && document.querySelector("h1")){
     const hasHeaderTheme = !!document.querySelector("header.kh [data-kh-theme-toggle], .kh-theme-btn");
     const hasNativePrint = !!document.querySelector(".gh-v14-print, .kp-actions button[data-act='print']");
@@ -146,7 +157,7 @@
     bar.innerHTML='<button type="button" data-act="font-">تصغير الخط</button><button type="button" data-act="font+">تكبير الخط</button>'
       + (hasHeaderTheme ? '' : '<button type="button" data-act="theme">الوضع الليلي/النهاري</button>')
       + '<button type="button" data-act="fav">حفظ في مكتبتي</button>'
-      + (hasNativeShare ? '' : '<button type="button" data-act="wa">واتساب</button><button type="button" data-act="tg">تيليجرام</button><button type="button" data-act="copy">نسخ الرابط</button>')
+      + (hasNativeShare ? '' : '<button type="button" data-act="wa">واتساب</button><button type="button" data-act="fb">فيسبوك</button><button type="button" data-act="ig">📸 إنستجرام</button><button type="button" data-act="tg">تيليجرام</button><button type="button" data-act="copy">نسخ الرابط</button>')
       + (hasNativePrint ? '' : '<button type="button" data-act="print">🖨 طباعة</button>')
       + '<button type="button" data-act="rep">🚩 أبلغ عن خطأ</button>';
     const head=study.querySelector(".readhead")||study.firstElementChild;
@@ -158,8 +169,7 @@
         if(act.startsWith("font")){let s=parseInt(getComputedStyle(root).getPropertyValue("--read-size"))||22; s=Math.min(28,Math.max(18,s+(act==="font+"?1:-1))); root.style.setProperty("--read-size",s+"px"); localStorage.setItem("khuta:readsize",s);}
         if(act==="theme"){const order=["","dark","paper"]; const cur=root.dataset.theme||""; const nxt=order[(order.indexOf(cur)+1)%3]; applyTheme(nxt);}
         if(act==="fav"){const item={u:location.pathname.split("/").pop(),t:document.title}; if(window.KhutaFavs){window.KhutaFavs.add(item);}else{const favs=JSON.parse(localStorage.getItem("noor-bookmarks")||"[]"); const flat=favs.map(f=>({u:f.u||f.url,t:f.t||f.title})); if(!flat.some(f=>f.u===item.u))flat.push(item); localStorage.setItem("noor-bookmarks",JSON.stringify(flat));} btn.textContent="حُفظ في مكتبتي ✓";}
-        if(act==="wa"||act==="tg"){openShare(act);}
-        if(act==="copy"){copyLink(btn);}
+        if(act==="wa"||act==="fb"||act==="ig"||act==="tg"||act==="copy"){handleShareAction(act,btn);}
         if(act==="print"){triggerCleanPrint();}if(act==="rep"){openQuickReport();}
       }catch(err){}
     });
@@ -174,13 +184,12 @@
     if(anchor){
       const hasNativePrint = !!document.querySelector(".gh-v14-print");
       const sb=document.createElement("div"); sb.className="kh-share-bar"; sb.setAttribute("aria-label","مشاركة الصفحة وطباعتها");
-      sb.innerHTML='<span>شارك الصفحة:</span><button type="button" data-act="wa">واتساب</button><button type="button" data-act="tg">تيليجرام</button><button type="button" data-act="copy">نسخ الرابط</button>' + (hasNativePrint ? '' : '<button type="button" data-act="print">🖨 طباعة</button>') + '<button type="button" data-act="rep">🚩 أبلغ عن خطأ</button>';
+      sb.innerHTML='<span>شارك الصفحة:</span><button type="button" data-act="wa">واتساب</button><button type="button" data-act="fb">فيسبوك</button><button type="button" data-act="ig">📸 إنستجرام</button><button type="button" data-act="tg">تيليجرام</button><button type="button" data-act="copy">نسخ الرابط</button>' + (hasNativePrint ? '' : '<button type="button" data-act="print">🖨 طباعة</button>') + '<button type="button" data-act="rep">🚩 أبلغ عن خطأ</button>';
       anchor.after(sb);
       sb.addEventListener("click",e=>{
         const btn=e.target.closest("button[data-act]"); if(!btn)return;
         const act=btn.dataset.act;
-        if(act==="wa"||act==="tg") openShare(act);
-        else if(act==="copy") copyLink(btn);
+        if(act==="wa"||act==="fb"||act==="ig"||act==="tg"||act==="copy") handleShareAction(act,btn);
         else if(act==="print") triggerCleanPrint(); else if(act==="rep") openQuickReport();
       });
     }
@@ -564,3 +573,65 @@
 
 /* KH-GLOBAL-TOOLS-HOOK */
 (()=>{if(window.__khGlobalToolsLoaded)return;window.__khGlobalToolsLoaded=true;const s=document.createElement('script');s.src='/kh-global-tools.js?v=1';s.defer=true;document.head.appendChild(s);})();
+
+/* Auto-load 1-click WA/FB/IG sharing + D1 real visit tracker */
+(()=>{
+  if(!window.KhutaShare && !document.querySelector('script[src*="share-card-v1.js"]')){
+    const sc=document.createElement("script");
+    sc.src="/assets/js/share-card-v1.js";
+    sc.defer=true;
+    document.head.appendChild(sc);
+  }
+  function enhanceHadithShare(){
+    const ha=document.querySelector(".h-actions");
+    if(!ha || ha.querySelector('[data-kh-h="fb"]')) return;
+    const fbBtn=document.createElement("button");
+    fbBtn.type="button";
+    fbBtn.setAttribute("data-kh-h","fb");
+    fbBtn.textContent="فيسبوك";
+    const igBtn=document.createElement("button");
+    igBtn.type="button";
+    igBtn.setAttribute("data-kh-h","ig");
+    igBtn.textContent="📸 إنستجرام";
+    const waBtn=ha.querySelector('button[data-h-act="wa"]');
+    const stEl=ha.querySelector(".h-copy-st");
+    if(waBtn){ waBtn.after(fbBtn,igBtn); }
+    else if(stEl){ ha.insertBefore(fbBtn,stEl); ha.insertBefore(igBtn,stEl); }
+    else { ha.append(fbBtn,igBtn); }
+    const trackMap={wa:"wa",tg:"tg","copy-hadith":"copy","copy-link":"copy",card:"card"};
+    const slug=(location.pathname.split("/").pop()||"").replace(/\.html$/i,"");
+    ha.addEventListener("click",e=>{
+      const btn=e.target.closest("button");
+      if(!btn) return;
+      const matnEl=document.querySelector(".hmatn");
+      const srcEl=document.querySelector(".hsrc");
+      const h1El=document.querySelector("h1");
+      const matn=(matnEl?matnEl.textContent:"").replace(/\s+/g," ").trim();
+      const src=(srcEl?srcEl.textContent:"").replace(/\s+/g," ").trim();
+      const hTitle=(h1El?h1El.textContent:document.title).replace(/\s+/g," ").trim();
+      const hMeta={title:hTitle,text:matn.slice(0,260),url:location.href,section:"hadith",itemId:slug||location.pathname,badge:src||"مكتبة الصحيحين · البخاري ومسلم",quote:matn.slice(0,320),path:location.pathname};
+      const khH=btn.dataset.khH;
+      if(khH==="fb"){
+        if(window.KhutaShare) window.KhutaShare.shareFacebook(hMeta);
+        else window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(location.href),"_blank","noopener,noreferrer,width=640,height=520");
+      } else if(khH==="ig"){
+        if(window.KhutaShare) window.KhutaShare.shareInstagramCard(hMeta,btn);
+        else if(stEl){ stEl.textContent="جارٍ تجهيز أداة البطاقة، اضغط مرة أخرى بعد لحظة"; setTimeout(()=>{if(stEl.textContent.includes("أداة البطاقة")) stEl.textContent="";},2500); }
+      } else if(btn.dataset.hAct && trackMap[btn.dataset.hAct]){
+        if(window.KhutaShare) window.KhutaShare.track("share",trackMap[btn.dataset.hAct],hMeta);
+      }
+    });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",enhanceHadithShare);
+  else enhanceHadithShare();
+
+  try{
+    if(location.hostname==="alakhuta.top" && localStorage.getItem("khuta_owner_ignore")!=="1" && !document.querySelector('meta[name="robots"][content*="noindex"]')){
+      const k="kh_pv_"+location.pathname;
+      if(!sessionStorage.getItem(k)){
+        sessionStorage.setItem(k,"1");
+        fetch("/api/visitors/hit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:location.pathname}),keepalive:true,credentials:"same-origin"}).catch(()=>{});
+      }
+    }
+  }catch(_){}
+})();
