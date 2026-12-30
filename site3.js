@@ -170,7 +170,7 @@
     try{localStorage.setItem("khuta:lastread",JSON.stringify({url:location.pathname.split("/").pop(),title:document.querySelector("h1").textContent.trim()}));}catch(e){}
   } else if(!isFormPage && !skipShareBar.has(pathSlug) && !document.querySelector(".kh-404") && document.querySelector("h1") && !document.querySelector(".kh-share-bar, .kp-actions")){
     const mountHost=document.querySelector("main .wrap, main .page, main .v3-wrap, main .section3, main");
-    const anchor=mountHost && (mountHost.querySelector(".v3-hero, .hero, .readhead, h1"));
+    const anchor=mountHost && (mountHost.querySelector(".v3-hero, .hero, .readhead, .kh-hub-hero, h1"));
     if(anchor){
       const hasNativePrint = !!document.querySelector(".gh-v14-print");
       const sb=document.createElement("div"); sb.className="kh-share-bar"; sb.setAttribute("aria-label","مشاركة الصفحة وطباعتها");
