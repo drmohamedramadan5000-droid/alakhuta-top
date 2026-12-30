@@ -1,4 +1,4 @@
-const CACHE_KEY = 'khuta-static-123';
+const CACHE_KEY = 'khuta-static-124';
 const PRECACHE_URLS = [
   '/',
   '/offline.html',
