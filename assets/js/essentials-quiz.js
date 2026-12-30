@@ -22,7 +22,7 @@
     "ma-la-yasa-zakat": makeSeq("ess-zakat", 10),
     "ma-la-yasa-siyam": makeSeq("ess-siyam", 10),
     "ma-la-yasa-riba": makeSeq("ess-riba", 10),
-    "ma-la-yasa-hadith": makeSeq("ess-hadith", 12),
+    "ma-la-yasa-hadith": ["ess-hadith-15","ess-hadith-16","ess-hadith-17","ess-hadith-18","ess-hadith-01","ess-hadith-02","ess-hadith-03","ess-hadith-04","ess-hadith-05","ess-hadith-06","ess-hadith-07","ess-hadith-08","ess-hadith-09","ess-hadith-10","ess-hadith-11","ess-hadith-12","ess-hadith-19","ess-hadith-20"],
   };
 
   const isLocalPreview = () =>
