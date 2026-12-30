@@ -109,18 +109,33 @@
     return rec;
   }
   const passed = id => !!(record(id) && record(id).passed);
-  const locked = () => false;
+  const locked = id => {
+    if (!id || id.startsWith("unit-t2-")) return false;
+    const p = prevOf(id);
+    return !!(p && !passed(p));
+  };
   function save(id, rec) {
     memory.set(id, rec);
     try { localStorage.setItem("khuta:academy:v2:" + id, JSON.stringify(rec)); return true; }
     catch { return false; }
   }
 
+  // Show clear banner when user is redirected from a locked lesson (?locked=1)
+  if (/[?&]locked=1\b/.test(location.search) && !document.getElementById("kh-locked-banner")) {
+    const host = document.querySelector("main .study, main .section3, main") || document.body;
+    const banner = document.createElement("div");
+    banner.id = "kh-locked-banner";
+    banner.setAttribute("role", "alert");
+    banner.style.cssText = "margin:0 0 1rem;padding:.95rem 1.15rem;border-radius:14px;background:#fff8e6;border:1.5px solid #c98a2c;color:#4f3409;font-size:.95rem;line-height:1.75;font-weight:600";
+    banner.textContent = "🔒 الدرس التالي مغلق حتى تجتاز اختبار هذا الدرس (٣ إجابات صحيحة من ٥ — ٦٠٪). أنهِ الاختبار بالأسفل ليُفتح لك الدرس التالي تلقائيًا.";
+    host.prepend(banner);
+  }
+
   const forms = Array.from(document.querySelectorAll("[data-grade]"));
   const unitForm = forms.find(f => f.dataset.unit === "true");
   const thisUnit = unitForm ? unitForm.dataset.grade : null;
   if (thisUnit && locked(thisUnit)) {
-    location.replace(pageOf(prevOf(thisUnit)) + "?locked=1");
+    location.replace(pageOf(prevOf(thisUnit)).replace(/\.html$/, "") + "?locked=1");
     return;
   }
 

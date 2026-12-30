@@ -8,7 +8,7 @@
   /* Turnstile (كابتشا مجانية) — تتحمّل بس لو المفاتيح مضبوطة على Cloudflare */
   try {
     const cs = document.createElement("script");
-    cs.src = "/auth-captcha.js"; cs.defer = true;
+    cs.src = "/assets/auth-captcha.js?v=2"; cs.defer = true;
     document.head.appendChild(cs);
   } catch (e) {}
 

@@ -29,9 +29,17 @@
   if (!isOwner && !document.querySelector('meta[name="robots"][content*="noindex"]')) {
     let lastDay = "";
     try { lastDay = localStorage.getItem("khuta_vis_day") || ""; } catch (e) {}
-    if (lastDay !== today) {
+    let hitDisabled = false;
+    try { hitDisabled = sessionStorage.getItem("khuta_hit_disabled") === "1"; } catch (e) {}
+    if (lastDay !== today && !hitDisabled) {
       fetch("/api/visitors/hit", { method: "POST", credentials: "same-origin", keepalive: true })
-        .then(r => r.ok ? r.json() : null)
+        .then(r => {
+          if (r.status === 404 || r.status === 405) {
+            try { sessionStorage.setItem("khuta_hit_disabled", "1"); } catch (e) {}
+            return null;
+          }
+          return r.ok ? r.json() : null;
+        })
         .then(d => { if (d && d.ok) { try { localStorage.setItem("khuta_vis_day", today); } catch (e) {} } })
         .catch(() => {});
     }
@@ -58,7 +66,7 @@
         (isOwner ? ' · <a href="/stats" style="color:#8f5e16;font-weight:700;text-decoration:underline">لوحة الإحصائيات</a>' : '');
     } else {
       box.innerHTML =
-        '<span>موسوعة إسلامية علمية مجانية · <strong style="color:#0d5042">٤٦</strong> باب سيرة · <strong style="color:#0d5042">٢٩</strong> ملف غزوة · <strong style="color:#0d5042">١٤٬٩٤٠</strong> حديثًا من الصحيحين</span>';
+        '<span>موسوعة إسلامية علمية مجانية موثّقة بالقرآن الكريم وصحيحي البخاري ومسلم</span>';
     }
   };
 

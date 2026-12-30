@@ -1,6 +1,7 @@
-import { json, readCookie, sha256hex, clearCookie, SESSION_COOKIE } from "../_lib/auth.js";
+import { json, bad, readCookie, sha256hex, clearCookie, SESSION_COOKIE, checkSameOrigin } from "../_lib/auth.js";
 
 export async function onRequestPost({ request, env }) {
+  if (!checkSameOrigin(request)) return bad("مصدر الطلب غير مسموح.", 403);
   const token = readCookie(request, SESSION_COOKIE);
   if (token && env.DB) {
     const h = await sha256hex(token);

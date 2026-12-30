@@ -139,8 +139,16 @@
   const skipShareBar=new Set(["","index","search","login","progress","attempts","settings","guardian","favourites","certificate","report","404","stats","daily","quote-studio","quiz-2min","flashcards","plans","family-tree"]);
 
   if(study && !isFormPage && document.querySelector("h1")){
+    const hasHeaderTheme = !!document.querySelector("header.kh [data-kh-theme-toggle], .kh-theme-btn");
+    const hasNativePrint = !!document.querySelector(".gh-v14-print, .kp-actions button[data-act='print']");
+    const hasNativeShare = !!document.querySelector(".kp-actions, .kh-share-bar");
     const bar=document.createElement("div"); bar.className="toolbar"; bar.setAttribute("aria-label","أدوات القراءة والمشاركة");
-    bar.innerHTML='<button type="button" data-act="font-">تصغير الخط</button><button type="button" data-act="font+">تكبير الخط</button><button type="button" data-act="theme">الوضع الليلي/النهاري</button><button type="button" data-act="fav">حفظ في مكتبتي</button><button type="button" data-act="wa">واتساب</button><button type="button" data-act="tg">تيليجرام</button><button type="button" data-act="copy">نسخ الرابط</button><button type="button" data-act="print">🖨 طباعة</button><button type="button" data-act="rep">🚩 أبلغ عن خطأ</button>';
+    bar.innerHTML='<button type="button" data-act="font-">تصغير الخط</button><button type="button" data-act="font+">تكبير الخط</button>'
+      + (hasHeaderTheme ? '' : '<button type="button" data-act="theme">الوضع الليلي/النهاري</button>')
+      + '<button type="button" data-act="fav">حفظ في مكتبتي</button>'
+      + (hasNativeShare ? '' : '<button type="button" data-act="wa">واتساب</button><button type="button" data-act="tg">تيليجرام</button><button type="button" data-act="copy">نسخ الرابط</button>')
+      + (hasNativePrint ? '' : '<button type="button" data-act="print">🖨 طباعة</button>')
+      + '<button type="button" data-act="rep">🚩 أبلغ عن خطأ</button>';
     const head=study.querySelector(".readhead")||study.firstElementChild;
     if(head) head.after(bar);
     bar.addEventListener("click",e=>{
@@ -160,12 +168,13 @@
     try{const y=+localStorage.getItem(key); if(y>600){const b=document.createElement("button");b.type="button";b.textContent="أكمل من حيث توقفت";b.onclick=()=>scrollTo(0,y);bar.appendChild(b);}}catch(e){}
     let tick=false; addEventListener("scroll",()=>{if(!tick){tick=true;setTimeout(()=>{try{localStorage.setItem(key,scrollY)}catch(e){} tick=false;},800);}},{passive:true});
     try{localStorage.setItem("khuta:lastread",JSON.stringify({url:location.pathname.split("/").pop(),title:document.querySelector("h1").textContent.trim()}));}catch(e){}
-  } else if(!isFormPage && !skipShareBar.has(pathSlug) && !document.querySelector(".kh-404") && document.querySelector("h1") && !document.querySelector(".kh-share-bar")){
+  } else if(!isFormPage && !skipShareBar.has(pathSlug) && !document.querySelector(".kh-404") && document.querySelector("h1") && !document.querySelector(".kh-share-bar, .kp-actions")){
     const mountHost=document.querySelector("main .wrap, main .page, main .v3-wrap, main .section3, main");
     const anchor=mountHost && (mountHost.querySelector(".v3-hero, .hero, .readhead, h1"));
     if(anchor){
+      const hasNativePrint = !!document.querySelector(".gh-v14-print");
       const sb=document.createElement("div"); sb.className="kh-share-bar"; sb.setAttribute("aria-label","مشاركة الصفحة وطباعتها");
-      sb.innerHTML='<span>شارك الصفحة:</span><button type="button" data-act="wa">واتساب</button><button type="button" data-act="tg">تيليجرام</button><button type="button" data-act="copy">نسخ الرابط</button><button type="button" data-act="print">🖨 طباعة</button><button type="button" data-act="rep">🚩 أبلغ عن خطأ</button>';
+      sb.innerHTML='<span>شارك الصفحة:</span><button type="button" data-act="wa">واتساب</button><button type="button" data-act="tg">تيليجرام</button><button type="button" data-act="copy">نسخ الرابط</button>' + (hasNativePrint ? '' : '<button type="button" data-act="print">🖨 طباعة</button>') + '<button type="button" data-act="rep">🚩 أبلغ عن خطأ</button>';
       anchor.after(sb);
       sb.addEventListener("click",e=>{
         const btn=e.target.closest("button[data-act]"); if(!btn)return;

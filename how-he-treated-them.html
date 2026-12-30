@@ -214,8 +214,8 @@ html[data-theme="dark"] .hht-chip{background:#1b3b31;color:#97ecd0}
 </div>
 
 <div class="filters" role="group" aria-label="الأبواب الموضوعية الخمسة">
-  <button aria-pressed="false" class="filter" data-filter="all"><b>كل المواقف</b><small>٢٠٠ موقف</small></button>
-  <button aria-pressed="true" class="filter" data-filter="family"><b>الأسرة وأهل البيت</b><small>٣٦ موقفًا</small></button>
+  <button aria-pressed="true" class="filter" data-filter="all"><b>كل المواقف</b><small>٢٠٠ موقف</small></button>
+  <button aria-pressed="false" class="filter" data-filter="family"><b>الأسرة وأهل البيت</b><small>٣٦ موقفًا</small></button>
   <button aria-pressed="false" class="filter" data-filter="vulnerable"><b>الأطفال والضعفاء والمحتاجون</b><small>٦٥ موقفًا</small></button>
   <button aria-pressed="false" class="filter" data-filter="community"><b>الصحابة والمجتمع</b><small>٣٧ موقفًا</small></button>
   <button aria-pressed="false" class="filter" data-filter="conflict"><b>المواقف والخلاف</b><small>٢٢ موقفًا</small></button>
@@ -275,7 +275,7 @@ html[data-theme="dark"] .hht-chip{background:#1b3b31;color:#97ecd0}
   let savedSet=new Set();
   try{savedSet=new Set(JSON.parse(localStorage.getItem(SAVED_KEY)||'[]'));}catch(e){}
   const persistSaved=()=>{try{localStorage.setItem(SAVED_KEY,JSON.stringify([...savedSet]));}catch(e){}};
-  let allCards=[],visible=[],shown=0,active=(location.hash&&location.hash.startsWith('#moment-'))?'all':'family',lifePat='',lifeLabel='',activeTag='';
+  let allCards=[],visible=[],shown=0,active='all',lifePat='',lifeLabel='',activeTag='';
   const ltBtns=[...document.querySelectorAll('.v7-lt')];
   const CAT_NAMES={all:'كل المواقف',family:'الأسرة وأهل البيت',vulnerable:'الأطفال والضعفاء',community:'الصحابة والمجتمع',conflict:'المواقف والخلاف',ethics:'الشمائل والأخلاق'};
 
@@ -300,14 +300,20 @@ html[data-theme="dark"] .hht-chip{background:#1b3b31;color:#97ecd0}
     if(lifeLabel) chips.push('الشعور: '+lifeLabel);
     if(activeTag) chips.push('الوسم: #'+activeTag);
     if(q.value.trim()) chips.push('بحث: «'+q.value.trim()+'»');
-    chipsBox.innerHTML = chips.map(ch=>'<span class="hht-chip">'+ch+'</span>').join('');
+    chipsBox.replaceChildren();
+    chips.forEach(ch=>{
+      const sp=document.createElement('span');
+      sp.className='hht-chip';
+      sp.textContent=ch;
+      chipsBox.appendChild(sp);
+    });
     document.querySelectorAll('.tag-filter-btn').forEach(tb=>{
       tb.classList.toggle('active', !!activeTag && tb.dataset.tag===activeTag);
     });
   }
 
   function resetAll(){
-    active='family'; lifePat=''; lifeLabel=''; activeTag=''; q.value='';
+    active='all'; lifePat=''; lifeLabel=''; activeTag=''; q.value='';
     buttons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filter==='all')));
     ltBtns.forEach(x=>x.classList.toggle('active',!x.dataset.lt));
     render(false);
@@ -376,7 +382,7 @@ html[data-theme="dark"] .hht-chip{background:#1b3b31;color:#97ecd0}
         count.textContent='المعروض '+shown+' من '+visible.length+' موقفًا';
       }
     }
-    if(restChunks.length){
+    if(restChunks.length && !(location.hash && location.hash.startsWith('#moment-'))){
       const idle=window.requestIdleCallback||(fn=>setTimeout(fn,250));
       idle(()=>loadRestChunks(false));
     }
@@ -394,7 +400,7 @@ html[data-theme="dark"] .hht-chip{background:#1b3b31;color:#97ecd0}
       const rem=visible.length-shown;
       if(rem>0){moreBtn.hidden=false;moreBtn.textContent='عرض المزيد ('+Math.min(PAGE_SIZE,rem)+' من أصل '+rem+' متبقٍ)';}
       else{moreBtn.hidden=true;}
-      count.textContent='المعروض '+shown+' من '+visible.length+' موقفًا'+(visible.length<allCards.length?' (من أصل '+allCards.length+')':'');
+      count.textContent='المعروض '+shown+' من '+visible.length+(visible.length<allCards.length?' (من أصل '+allCards.length+')':'');
       updateFilterUI();
       document.dispatchEvent(new CustomEvent('kh:cards-rendered'));
     }
@@ -414,7 +420,7 @@ html[data-theme="dark"] .hht-chip{background:#1b3b31;color:#97ecd0}
       shown=0;
       empty.style.display=visible.length?'none':'block';
       if(visible.length) appendBatch();
-      else {moreBtn.hidden=true;count.textContent='0 من '+allCards.length+' موقف';updateFilterUI();}
+      else {moreBtn.hidden=true;count.textContent='٠ من '+allCards.length+' موقف';updateFilterUI();}
       if(doScroll) scrollToResults();
     }
 
@@ -426,9 +432,9 @@ html[data-theme="dark"] .hht-chip{background:#1b3b31;color:#97ecd0}
     ltBtns.forEach(b=>b.addEventListener('click',()=>{
       lifePat=b.dataset.lt||'';
       lifeLabel=lifePat?b.textContent.trim():'';
-      // Synchronize smoothly: selecting a broad emotion resets category to 'all' so user sees every matching moment across all 5 categories
+      // Selecting a broad emotion resets category to 'all' so user sees every matching moment across all 5 categories
       if(lifePat && active!=='all'){
-        active='family';
+        active='all';
         buttons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filter==='all')));
       }
       ltBtns.forEach(x=>x.classList.toggle('active',x===b));
@@ -469,15 +475,16 @@ html[data-theme="dark"] .hht-chip{background:#1b3b31;color:#97ecd0}
     resetInline.addEventListener('click',resetAll);
     resetEmpty.addEventListener('click',resetAll);
 
-    // Handle direct hash anchor (e.g. #moment-lesson-101)
+    // Handle direct hash anchor (e.g. #moment-lesson-101): wait for remaining chunks if needed
     if(location.hash && location.hash.startsWith('#moment-')){
+      if(!bgDone && restChunks.length) await loadRestChunks(false);
       const targetIdx=allCards.findIndex(c=>'#'+c.node.id===location.hash);
+      render(false);
       if(targetIdx>=PAGE_SIZE){
-        render(false);
         while(shown<=targetIdx && shown<visible.length) appendBatch();
-        const el=document.getElementById(location.hash.slice(1));
-        if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),120);
-      } else render(false);
+      }
+      const el=document.getElementById(location.hash.slice(1));
+      if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),120);
     } else {
       render(false);
     }
