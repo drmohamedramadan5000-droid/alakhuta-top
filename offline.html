@@ -5,8 +5,8 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>لا يوجد اتصال بالإنترنت | على خطى الحبيب المصطفى ﷺ</title>
 <meta content="noindex,follow" name="robots"/>
+<meta content="صفحة التصفح دون اتصال بالإنترنت لموسوعة على خطى الحبيب المصطفى ﷺ." name="description"/>
 <meta content="#0d5042" name="theme-color"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <link href="/assets/favicon.png" rel="icon"/>
 <style>
 :root{--green:#0d5042;--green-dark:#083a31;--paper:#f6f4ec;--gold:#c9a227;--ink:#1f2f28}
@@ -45,9 +45,9 @@ p{margin:0 0 1.4rem;color:#dfe8e3;font-size:1.02rem}
     <circle cx="32" cy="17" fill="#c9a227" r="2.6"></circle>
   </svg>
   <h1>لا يوجد اتصال بالإنترنت</h1>
-  <p>الصفحة اللي بتحاول تفتحها محتاجة نت، والنت واقف دلوقتي. الصفحات اللي زرتها قبل كده متاحة بدون اتصال من خلال التطبيق.</p>
-  <button class="btn" id="retry" type="button">حاول تاني</button>
-  <p class="hint" id="status">لو النت رجع، اضغط «حاول تاني» وهتكمل من نفس المكان.</p>
+  <p>الصفحة التي تحاول فتحها تحتاج إلى اتصال بالإنترنت، والاتصال منقطع حاليًا. الصفحات التي زرتها سابقًا تبقى متاحة دون اتصال عبر التطبيق.</p>
+  <button class="btn" id="retry" type="button">أعد المحاولة</button>
+  <p class="hint" id="status">عند عودة الاتصال اضغط «أعد المحاولة» للمتابعة من نفس الموضع.</p>
   <nav aria-label="أقسام الموقع" class="links">
     <a href="/">الرئيسية</a>
     <a href="/seerah">السيرة</a>
@@ -60,12 +60,12 @@ p{margin:0 0 1.4rem;color:#dfe8e3;font-size:1.02rem}
 (function(){
   var btn=document.getElementById('retry'), st=document.getElementById('status');
   function retry(){
-    if(navigator.onLine===false){ st.textContent='لسه مفيش اتصال. جرّب تاني بعد شوية.'; return; }
+    if(navigator.onLine===false){ st.textContent='لا يزال الاتصال منقطعًا. حاول مرة أخرى بعد قليل.'; return; }
     location.reload();
   }
   btn.addEventListener('click',retry);
-  window.addEventListener('online',function(){ st.textContent='النت رجع. اضغط «حاول تاني».'; });
-  window.addEventListener('offline',function(){ st.textContent='لسه مفيش اتصال. جرّب تاني بعد شوية.'; });
+  window.addEventListener('online',function(){ st.textContent='عاد الاتصال بالإنترنت. اضغط «أعد المحاولة».'; });
+  window.addEventListener('offline',function(){ st.textContent='لا يزال الاتصال منقطعًا. حاول مرة أخرى بعد قليل.'; });
 })();
 </script>
 </body>

@@ -1025,3 +1025,41 @@ html[data-theme="dark"] .sa-search label { color: #8ee5c6 !important; }
     white-space: nowrap !important;
   }
 }
+
+/* === Stage-1 UX & Contrast Fixes (2026-12-30) === */
+html, body { overflow-x: clip; }
+.v3-ac-lvl {
+  background: #0d5042 !important;
+  border: 1px solid rgba(247, 226, 178, 0.42) !important;
+  color: #ffffff !important;
+}
+.v3-ac-lvl:hover { background: #083a31 !important; }
+.v3-ac-lvl strong { color: #f7e2b2 !important; }
+.v3-ac-lvl span { color: #eef5f2 !important; }
+/* Prevent back-to-top button overlapping floating audio pill (#kh-aud-fab) */
+:is(#to-top, .back-to-top), .k8 :is(#to-top, .back-to-top) {
+  bottom: 148px !important;
+  inset-inline-start: 16px !important;
+  inset-inline-end: auto !important;
+  z-index: 45 !important;
+}
+@media (max-width: 768px) {
+  :is(#to-top, .back-to-top), .k8 :is(#to-top, .back-to-top) {
+    bottom: 156px !important;
+  }
+}
+/* Mobile overflow guards for /h/ search hub & responsive flex/grid rows */
+.sh-wrap, .sh-box, .sh-row, .sh-inp, .sh-sel, .sh-hero, .sh-bgrid, .sh-bcard {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 640px) {
+  .sh-wrap { padding-bottom: 6.5rem !important; }
+  .sh-inp { min-width: 0 !important; width: 100% !important; flex: 1 1 100% !important; }
+  .sh-row > * { max-width: 100%; }
+}
+/* Spacing for academy bottom links list */
+.unitlist .unit, .section3 .unit {
+  margin-bottom: .5rem;
+}
