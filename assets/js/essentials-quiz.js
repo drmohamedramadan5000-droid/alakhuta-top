@@ -143,15 +143,19 @@
         el.textContent = "اجتاز ✓";
         el.classList.add("is-pass");
         if (card) card.classList.add("is-pass");
+        const ctaP = card && card.querySelector("footer span");
+        if (ctaP) ctaP.textContent = "راجع الدرس ←";
       } else if (locked) {
         el.textContent = "مغلق 🔒";
         el.classList.add("is-locked");
         if (card) card.classList.add("is-locked");
+        const cta = card && card.querySelector("footer span");
+        if (cta) cta.textContent = "مقفل — اجتز الدرس السابق أولًا";
       } else if (rec && rec.attempts > 0) {
         el.textContent = "قيد التعلّم";
         el.classList.add("is-try");
       } else {
-        el.textContent = "مفتوح";
+        el.textContent = "متاح";
       }
     });
 
