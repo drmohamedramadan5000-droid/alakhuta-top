@@ -185,7 +185,9 @@ html[data-theme="dark"] .sh-bcard small{color:#a7c2b6}
       stEl.textContent = note || `لم نجد نتائج مطابقة لـ «${rawQuery}» في الصحيحين — جرّب كلمة أخرى أو ابحث برقم الحديث.`;
       return;
     }
-    stEl.textContent = note || `عُثر على ${fmt(items.length)} حديث مطابق لـ «${rawQuery}» في الصحيحين (تُعرض أول ٤٠ نتيجة):`;
+    const n = items.length;
+    const nLbl = n === 1 ? "حديث واحد مطابق" : n === 2 ? "حديثان مطابقان" : (n >= 3 && n <= 10 ? `${fmt(n)} أحاديث مطابقة` : (n % 100 === 0 ? `${fmt(n)} حديث مطابق` : `${fmt(n)} حديثًا مطابقًا`));
+    stEl.textContent = note || `عُثر على ${nLbl} لـ «${rawQuery}» في الصحيحين (تُعرض أول ٤٠ نتيجة):`;
     const slice = items.slice(0, 40);
     for (const it of slice) {
       const [book, num, matn, rawPart, rawDomId] = it;
