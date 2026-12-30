@@ -1,8 +1,8 @@
-const CACHE_KEY = 'khuta-static-112';
+const CACHE_KEY = 'khuta-static-113';
 const PRECACHE_URLS = [
   '/',
   '/offline.html',
-  '/assets/bundle-9ab633f0.css?v=2',
+  '/assets/bundle-9ab633f0.css?v=3',
   '/v8/logo.svg',
   '/site3.js?v=15',
   '/favourites-unify.js?v=1'

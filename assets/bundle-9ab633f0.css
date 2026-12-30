@@ -2103,3 +2103,128 @@ html, body { overflow-x: clip; }
 .unitlist .unit, .section3 .unit {
   margin-bottom: .5rem;
 }
+
+/* === UNIFIED UHUD/BADR SCHOLARLY STUDY SYSTEM (v3) === */
+.uh-shell{max-width:860px;margin:0 auto}
+.uh-hero{margin:0 0 22px;padding:24px 24px 20px;background:linear-gradient(180deg,#f6fbf8,#fffdf8);border:1px solid #cfe0d7;border-top:4px solid #0d5042;border-radius:18px;box-shadow:0 6px 20px rgba(13,80,66,.05)}
+.uh-hero .eyebrow{margin:0 0 6px;font-size:.82rem;font-weight:800;letter-spacing:.02em;color:#8e5c14}
+.uh-hero h1{margin:0 0 10px;font-family:'Amiri',serif;font-size:clamp(1.9rem,3.6vw,2.55rem);line-height:1.3;color:#0b493c}
+.uh-hero .standfirst{margin:0 0 16px;font-size:1.05rem;line-height:1.95;color:#1f382f}
+.uh-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 14px}
+.uh-fact{background:#fff;border:1px solid #d7e5dd;border-radius:12px;padding:10px 13px}
+.uh-fact b{display:block;font-size:.78rem;color:#8e5c14;margin-bottom:2px}
+.uh-fact span{display:block;font-size:.9rem;font-weight:700;color:#153027;line-height:1.55}
+.uh-meta-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #dfeae4;font-size:.84rem;color:#335045}
+.uh-meta-pills{display:flex;flex-wrap:wrap;gap:8px;font-weight:700}
+.uh-meta-pills span{background:#edf6f1;border:1px solid #cde0d6;padding:3px 10px;border-radius:999px}
+.uh-print-btn{border:none;background:#0d5042;color:#fff;padding:6px 14px;border-radius:999px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.uh-print-btn:hover{background:#083a31}
+
+.uh-toc{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 26px;padding:13px 15px;background:#f4faf7;border:1px solid #cde0d6;border-radius:14px}
+.uh-toc strong{width:100%;font-size:.86rem;color:#0b493c;margin-bottom:2px}
+.uh-toc a{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid #c9ded3;color:#0d5042;font-size:.82rem;font-weight:700;text-decoration:none;transition:.15s}
+.uh-toc a:hover{background:#0d5042;color:#fff;border-color:#0d5042}
+
+.uh-chapter{margin:0 0 28px;padding:24px 24px 20px;background:#fffefa;border:1px solid #d9e5de;border-radius:18px;box-shadow:0 4px 16px rgba(13,80,66,.04)}
+.uh-ch-head{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px;padding-bottom:13px;border-bottom:2px solid #e7f0eb}
+.uh-ch-num{display:inline-flex;align-items:center;justify-content:center;padding:5px 12px;border-radius:10px;background:#0d5042;color:#fff;font-size:.8rem;font-weight:800;white-space:nowrap;margin-top:4px;flex-shrink:0}
+.uh-ch-head h2{margin:0 0 4px;font-family:'Amiri',serif;font-size:clamp(1.35rem,2.4vw,1.65rem);line-height:1.4;color:#0b493c}
+.uh-ch-sub{margin:0;font-size:.9rem;color:#51685e;line-height:1.65}
+.uh-chapter>h3{margin:24px 0 10px;font-family:'Amiri',serif;font-size:1.28rem;color:#0d5042;padding-inline-start:10px;border-inline-start:3px solid #b88228}
+.uh-chapter>p{margin:0 0 15px;font-size:1.05rem;line-height:2.05;color:#1a2f27}
+.uh-chapter>p strong{color:#0b493c}
+.uh-heroes-list{margin:0 0 16px;padding-inline-start:1.35rem;display:grid;gap:11px}
+.uh-heroes-list li{font-size:1.02rem;line-height:1.95;color:#1a2f27}
+.uh-heroes-list strong{color:#0b493c}
+.uh-heroes-list a,.uh-chapter a{color:#0d5042;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* Prominent inline Quran callout */
+.uh-ayah{margin:20px 0;padding:18px 20px;background:linear-gradient(180deg,#fdf9ed,#faf2dc);border:1px solid #e3cf9d;border-inline-start:5px solid #b88228;border-radius:14px;box-shadow:0 3px 12px rgba(184,130,40,.08)}
+.uh-ayah-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.uh-ayah-badge{font-size:.8rem;font-weight:800;color:#7a4e0b;background:#f7e8be;padding:3px 11px;border-radius:999px}
+.uh-ayah-src{font-size:.82rem;font-weight:800;color:#0d5042!important;text-decoration:none!important;background:#fff;border:1px solid #d6c38d;padding:3px 10px;border-radius:999px}
+.uh-ayah-src:hover{background:#0d5042;color:#fff!important;border-color:#0d5042}
+.uh-ayah-text{margin:0 0 12px;font-family:'Amiri','Noto Naskh Arabic',serif;font-size:1.32rem;line-height:2.25;color:#14281f;text-align:justify}
+.uh-ayah-note{padding-top:11px;border-top:1px dashed #d8c28a;font-size:.95rem;line-height:1.9;color:#3d2f12}
+.uh-ayah-note strong{color:#6d4409}
+
+/* Inline authentic Hadith witness */
+.uh-hadith{margin:18px 0;padding:16px 18px;background:#f4faf7;border:1px solid #cce0d6;border-inline-start:4px solid #0d5042;border-radius:14px}
+.uh-had-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.uh-had-top strong{font-size:.96rem;color:#0b493c}
+.uh-had-ref{font-size:.79rem;font-weight:800;color:#fff!important;background:#0d5042;padding:4px 11px;border-radius:999px;text-decoration:none!important;white-space:nowrap}
+.uh-had-ref:hover{background:#083a31}
+.uh-had-narr{margin:0 0 6px;font-size:.88rem;font-weight:700;color:#3d5c50}
+.uh-had-matn{margin:0 0 8px;padding:0;border:0;background:transparent;font-family:'Amiri','Noto Naskh Arabic',serif;font-size:1.11rem;line-height:2.05;color:#142921}
+.uh-had-matn:last-of-type{margin-bottom:0}
+.uh-gloss{margin:10px 0 0;padding-top:9px;border-top:1px dashed #c2dad0;font-size:.88rem;line-height:1.85;color:#2f4a3f}
+.uh-gloss strong{color:#0d5042}
+
+/* Scholarly reflection & living takeaway */
+.uh-scholar,.uh-lesson{margin:18px 0 6px;padding:15px 18px;border-radius:13px}
+.uh-scholar{background:#f7f9f8;border:1px solid #d5e0da;border-inline-start:4px solid #486b5e}
+.uh-lesson{background:#f1f9f5;border:1px solid #bfe0d0;border-inline-start:4px solid #167a63}
+.uh-box-kicker{margin:0 0 7px!important;font-size:.92rem!important;font-weight:800;color:#0b493c!important}
+.uh-scholar p:last-child,.uh-lesson p:last-child{margin-bottom:0}
+.uh-scholar p,.uh-lesson p{margin:0 0 8px;font-size:.97rem;line-height:1.95;color:#1c332b}
+
+/* Concise sources footer */
+.uh-sources{margin:0 0 24px;padding:20px 22px;background:#f9fcfa;border:1px solid #d5e2db;border-radius:16px}
+.uh-sources h2{margin:0 0 12px;font-family:'Amiri',serif;font-size:1.3rem;color:#0b493c}
+.uh-sources p{margin:0 0 10px;font-size:.93rem;line-height:1.9;color:#2a4339}
+.uh-src-list{margin:10px 0 0;padding-inline-start:1.3rem;display:grid;gap:7px;font-size:.91rem;line-height:1.85;color:#233b31}
+.uh-src-list a,.uh-sources a{color:#0d5042;font-weight:700}
+
+/* Dark Mode */
+html[data-theme="dark"] .uh-hero{background:linear-gradient(180deg,#122520,#101f1b);border-color:#26463c;border-top-color:#2da182}
+html[data-theme="dark"] .uh-hero .eyebrow,html[data-theme="dark"] .uh-fact b{color:#f0ce84}
+html[data-theme="dark"] .uh-hero h1,html[data-theme="dark"] .uh-ch-head h2,html[data-theme="dark"] .uh-chapter>h3,html[data-theme="dark"] .uh-sources h2{color:#8ee5c6}
+html[data-theme="dark"] .uh-hero .standfirst,html[data-theme="dark"] .uh-fact span,html[data-theme="dark"] .uh-chapter>p,html[data-theme="dark"] .uh-heroes-list li,html[data-theme="dark"] .uh-scholar p,html[data-theme="dark"] .uh-lesson p,html[data-theme="dark"] .uh-sources p,html[data-theme="dark"] .uh-src-list{color:#e4f2ec}
+html[data-theme="dark"] .uh-fact{background:#162c25;border-color:#2a4d42}
+html[data-theme="dark"] .uh-meta-bar{border-color:#25453b;color:#b8d5c9}
+html[data-theme="dark"] .uh-meta-pills span{background:#183129;border-color:#2c5447;color:#93ebd0}
+html[data-theme="dark"] .uh-toc{background:#132620;border-color:#26473d}
+html[data-theme="dark"] .uh-toc strong{color:#8ee5c6}
+html[data-theme="dark"] .uh-toc a{background:#183129;border-color:#2c5447;color:#d6ece3}
+html[data-theme="dark"] .uh-toc a:hover{background:#237f66;color:#fff}
+html[data-theme="dark"] .uh-chapter{background:#111f1b;border-color:#233f36}
+html[data-theme="dark"] .uh-ch-head{border-color:#213a32}
+html[data-theme="dark"] .uh-ch-sub{color:#a8c7ba}
+html[data-theme="dark"] .uh-ch-num{background:#1d745d}
+html[data-theme="dark"] .uh-chapter>p strong,html[data-theme="dark"] .uh-heroes-list strong,html[data-theme="dark"] .uh-box-kicker{color:#92e6c8!important}
+html[data-theme="dark"] .uh-chapter a,html[data-theme="dark"] .uh-sources a{color:#8ce6c6}
+html[data-theme="dark"] .uh-ayah{background:linear-gradient(180deg,#202618,#1a2117);border-color:#5a4d2c;border-inline-start-color:#e0ad4f}
+html[data-theme="dark"] .uh-ayah-badge{background:#342c17;color:#f5d58c}
+html[data-theme="dark"] .uh-ayah-src{background:#222c1f;border-color:#61522d;color:#f3d285!important}
+html[data-theme="dark"] .uh-ayah-text{color:#fbf3de}
+html[data-theme="dark"] .uh-ayah-note{border-color:#544729;color:#e6d9b8}
+html[data-theme="dark"] .uh-ayah-note strong{color:#f5d58c}
+html[data-theme="dark"] .uh-hadith{background:#152922;border-color:#284b40;border-inline-start-color:#2ea385}
+html[data-theme="dark"] .uh-had-top strong{color:#8ee5c6}
+html[data-theme="dark"] .uh-had-ref{background:#1f7760}
+html[data-theme="dark"] .uh-had-narr{color:#a9c9bc}
+html[data-theme="dark"] .uh-had-matn{color:#eef7f3}
+html[data-theme="dark"] .uh-gloss{border-color:#294b40;color:#c2dcd1}
+html[data-theme="dark"] .uh-gloss strong{color:#8ee5c6}
+html[data-theme="dark"] .uh-scholar{background:#14231f;border-color:#264239;border-inline-start-color:#5c8e7c}
+html[data-theme="dark"] .uh-lesson{background:#132821;border-color:#275446;border-inline-start-color:#34b393}
+html[data-theme="dark"] .uh-sources{background:#13231e;border-color:#244138}
+
+@media(max-width:640px){
+  .uh-hero,.uh-chapter,.uh-sources{padding:16px 15px}
+  .uh-ch-head{flex-direction:column;gap:6px}
+  .uh-ayah-text{font-size:1.18rem;line-height:2.1}
+}
+@media print{
+  .uh-toc,.uh-print-btn,.kh-seq-nav{display:none!important}
+  .uh-chapter,.uh-hero{box-shadow:none;border-color:#ccc;break-inside:avoid-page}
+}
+
+/* Reference Bab Callout Banner (Academy -> Seerah Reference) */
+.uh-ref-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0;padding:13px 16px;background:linear-gradient(135deg,#0d5042,#156857);color:#fffefa;border-radius:14px}
+.uh-ref-banner p{margin:0;font-size:.92rem;line-height:1.7;color:#e6f4ee}
+.uh-ref-banner strong{color:#f8dea0}
+.uh-ref-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#f4d386;color:#102b23!important;font-weight:800;font-size:.86rem;text-decoration:none!important;white-space:nowrap}
+.uh-ref-btn:hover{filter:brightness(1.06)}
+html[data-theme="dark"] .uh-ref-banner{background:linear-gradient(135deg,#12392f,#1a5143);border:1px solid #2b6b59}
+
