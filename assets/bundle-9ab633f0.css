@@ -2661,3 +2661,40 @@ body.kh-v6-page .kh-aud-fab{z-index:940!important;left:16px!important;right:auto
   body.kh-v6-page .kh-aud-fab{left:10px!important;bottom:68px!important}
   body.kh-v6-page main.kh-hub-wrap{width:95%!important;margin:.9rem auto 2.5rem!important;padding:0 0 6rem!important}
 }
+
+/* ===== v9 Ghazwa-Style Deep Study Blocks, Viral WA/FB/IG Buttons & Pre-Rendered SEO Index ===== */
+.kh-tc-deep{font-size:.73rem;font-weight:800;color:#7a4d09;background:#fff2d4;border:1px solid #e3bd6f;padding:.12rem .52rem;border-radius:999px;white-space:nowrap}
+.kh-dlg-ayah{background:#f3f9f5;border-color:#b9dac7;border-right:4px solid #0d5042}
+.kh-dlg-ayah-txt{margin:.3rem 0 .45rem;padding:0;border:0;background:transparent;font-family:amiri,"Traditional Arabic",serif;font-size:1.3rem;line-height:2.05;color:#0b3f33;font-weight:700}
+.kh-dlg-ayah-ref{font-size:.82rem!important;font-weight:800!important;color:#8e5c10!important;margin:0 0 .35rem!important}
+.kh-dlg-vocab{background:#fdfbf5;border-color:#e3d4ae}
+.kh-vocab-list{margin:0;padding:0;display:grid;gap:.45rem}
+.kh-vocab-row{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:.5rem .9rem;padding:.45rem .65rem;border-radius:10px;background:#fffefa;border:1px solid #ebe2c8}
+.kh-vocab-row dt{font-weight:800;color:#0d5042;margin:0}
+.kh-vocab-row dd{margin:0;color:#244339;line-height:1.7}
+.kh-dlg-scholars{background:#f7f5ee;border-color:#dcd2b8;border-right:4px solid #b5822a}
+.kh-dlg-benefits ul{margin:.35rem 0 0;padding-inline-start:1.25rem;display:grid;gap:.4rem}
+.kh-dlg-benefits li{line-height:1.75;color:#173b31}
+.kh-dlg-btn--fb{background:#1877f2!important;border-color:#1877f2!important;color:#ffffff!important}
+.kh-dlg-btn--ig{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)!important;border-color:transparent!important;color:#ffffff!important}
+.kh-share-bar button[data-act="fb"]{background:#1877f2!important;color:#ffffff!important;border-color:#1877f2!important}
+.kh-share-bar button[data-act="ig"]{background:linear-gradient(135deg,#833ab4,#d62976,#fa7e1e)!important;color:#ffffff!important;border-color:transparent!important}
+.kh-seo-index{margin-top:1.35rem;background:#f7faf8;border:1px solid #d5e2da;border-radius:14px;padding:.75rem 1rem}
+.kh-seo-index summary{cursor:pointer;font-weight:800;color:#0d4d3e;font-size:.94rem}
+.kh-seo-index ul{margin:.75rem 0 0;padding-inline-start:1.2rem;display:grid;gap:.35rem;font-size:.88rem;line-height:1.65;color:#27473d}
+.kh-seo-index a{color:#0d5042;font-weight:700;text-decoration:none}
+.kh-seo-index a:hover{text-decoration:underline}
+@media(max-width:640px){.kh-vocab-row{grid-template-columns:1fr;gap:.18rem}}
+html[data-theme="dark"] .kh-tc-deep{background:#3a2b12;color:#f8d284;border-color:#8a6523}
+html[data-theme="dark"] .kh-dlg-ayah{background:#122e25;border-color:#2a5d4b;border-right-color:#5fc9a2}
+html[data-theme="dark"] .kh-dlg-ayah-txt{color:#eaf7f0!important}
+html[data-theme="dark"] .kh-dlg-ayah-ref{color:#f5cb77!important}
+html[data-theme="dark"] .kh-dlg-vocab{background:#1c1b13;border-color:#524626}
+html[data-theme="dark"] .kh-vocab-row{background:#232116;border-color:#5c4e2a}
+html[data-theme="dark"] .kh-vocab-row dt{color:#f5cb77}
+html[data-theme="dark"] .kh-vocab-row dd{color:#ede4cf}
+html[data-theme="dark"] .kh-dlg-scholars{background:#1d1d17;border-color:#594d2f;border-right-color:#e0a441}
+html[data-theme="dark"] .kh-dlg-benefits li{color:#e2f2e9!important}
+html[data-theme="dark"] .kh-seo-index{background:#12241f;border-color:#294940}
+html[data-theme="dark"] .kh-seo-index summary{color:#9de3c8}
+html[data-theme="dark"] .kh-seo-index a{color:#d8f2e7}
