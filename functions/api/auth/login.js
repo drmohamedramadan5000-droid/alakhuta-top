@@ -1,10 +1,20 @@
 import { json, bad, readJson, normalizeUsername, verifyPassword, createSession,
-         sessionCookie, publicUser, methodNotAllowed } from "../_lib/auth.js";
+         sessionCookie, publicUser, methodNotAllowed, rateLimit, tooMany,
+         verifyTurnstile, captchaFailed } from "../_lib/auth.js";
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return bad("قاعدة البيانات غير متصلة (DB binding مفقود).", 503);
+
+  // ١) حدّ أقصى للمحاولات من نفس الـ IP — قبل أي عمل تشفير مكلف
+  const rl = await rateLimit(env, request, "login");
+  if (!rl.ok) return tooMany(rl.retryAfter);
+
   const body = await readJson(request);
   if (!body) return bad("طلب غير صالح.");
+
+  // ٢) تحقّق Turnstile (بيتخطّى تلقائيًا لو المفاتيح مش مضبوطة)
+  const captcha = await verifyTurnstile(env, request, body.turnstileToken);
+  if (!captcha.ok) return captchaFailed();
 
   const username = normalizeUsername(body.username);
   const password = body.password;

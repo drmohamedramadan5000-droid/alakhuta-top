@@ -111,3 +111,96 @@ export async function readJson(request) {
 export function methodNotAllowed(allow = "POST") {
   return json({ message: "الطريقة غير مسموحة." }, 405, { allow });
 }
+
+/* ============================================================
+   حماية إضافية: تحديد معدّل الطلبات (rate limiting) + Turnstile
+   ============================================================ */
+
+export function clientIp(request) {
+  const h = request.headers;
+  return (h.get("cf-connecting-ip") || h.get("x-real-ip") || h.get("x-forwarded-for") || "")
+    .split(",")[0].trim() || "unknown";
+}
+
+// [أقصى عدد محاولات, طول النافذة بالثواني]
+const RATE_LIMITS = {
+  login: [12, 900],      // ١٢ محاولة دخول لكل IP كل ١٥ دقيقة
+  register: [5, 3600],   // ٥ حسابات جديدة لكل IP كل ساعة
+  recover: [8, 3600],    // ٨ محاولات استعادة لكل IP كل ساعة
+};
+
+let rateTableReady = false;
+
+/**
+ * يرجّع {ok:true} لو الطلب مسموح، أو {ok:false, retryAfter} لو تعدّى الحد.
+ * لو قاعدة البيانات وقعت، منقفلش الموقع على الناس: بنسمح وبنرجّع degraded.
+ */
+export async function rateLimit(env, request, kind = "login") {
+  const [max, windowSec] = RATE_LIMITS[kind] || RATE_LIMITS.login;
+  if (!env || !env.DB) return { ok: true, degraded: true };
+  const bucket = `${kind}:${clientIp(request)}`;
+  const now = Date.now();
+  const since = now - windowSec * 1000;
+  try {
+    if (!rateTableReady) {
+      await env.DB.prepare(
+        "CREATE TABLE IF NOT EXISTS rate_limits (bucket TEXT NOT NULL, ts INTEGER NOT NULL)"
+      ).run();
+      await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_rate_limits ON rate_limits(bucket, ts)").run();
+      rateTableReady = true;
+    }
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM rate_limits WHERE bucket = ? AND ts >= ?"
+    ).bind(bucket, since).first();
+    const n = (row && Number(row.n)) || 0;
+    if (n >= max) return { ok: false, retryAfter: windowSec };
+    await env.DB.prepare("INSERT INTO rate_limits (bucket, ts) VALUES (?, ?)").bind(bucket, now).run();
+    // تنظيف دوري خفيف: مرة من كل ~٢٠ محاولة
+    if (n % 20 === 19) {
+      await env.DB.prepare("DELETE FROM rate_limits WHERE ts < ?").bind(now - 86400000).run();
+    }
+    return { ok: true, remaining: max - n - 1 };
+  } catch (err) {
+    return { ok: true, degraded: true };
+  }
+}
+
+export function tooMany(retryAfter = 900) {
+  const mins = Math.max(1, Math.round(retryAfter / 60));
+  return json(
+    { message: `محاولات كتير من نفس الشبكة. جرّب تاني بعد ${mins} دقيقة.` },
+    429,
+    { "retry-after": String(retryAfter) }
+  );
+}
+
+/**
+ * تحقّق من توكن Cloudflare Turnstile (مجاني).
+ * لو TURNSTILE_SECRET مش مضبوط في متغيرات الصفحة، بترجع skipped:true
+ * عشان الموقع يفضل شغّال لحد ما المفاتيح تتحط.
+ */
+export async function verifyTurnstile(env, request, token) {
+  if (!env || !env.TURNSTILE_SECRET) return { ok: true, skipped: true };
+  if (!token || typeof token !== "string") return { ok: false, error: "missing-input-response" };
+  try {
+    const form = new URLSearchParams();
+    form.set("secret", env.TURNSTILE_SECRET);
+    form.set("response", token);
+    const ip = clientIp(request);
+    if (ip && ip !== "unknown") form.set("remoteip", ip);
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body: form,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (data && data.success) return { ok: true };
+    return { ok: false, error: (data["error-codes"] || []).join(",") || "verification-failed" };
+  } catch (err) {
+    // لو خدمة Turnstile نفسها وقعت، منمنعش الدخول
+    return { ok: true, degraded: true };
+  }
+}
+
+export function captchaFailed() {
+  return json({ message: "تحقّق إنك مش روبوت، وبعدين جرّب تاني.", captcha: true }, 400);
+}

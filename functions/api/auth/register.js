@@ -1,10 +1,20 @@
 import { json, bad, readJson, normalizeUsername, validUsername, validPassword, hashPassword,
-         randomToken, sha256hex, createSession, sessionCookie, publicUser } from "../_lib/auth.js";
+         randomToken, sha256hex, createSession, sessionCookie, publicUser,
+         rateLimit, tooMany, verifyTurnstile, captchaFailed } from "../_lib/auth.js";
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return bad("قاعدة البيانات غير متصلة (DB binding مفقود).", 503);
+
+  // ١) منع إنشاء حسابات وهمية بالجملة من نفس الـ IP
+  const rl = await rateLimit(env, request, "register");
+  if (!rl.ok) return tooMany(rl.retryAfter);
+
   const body = await readJson(request);
   if (!body) return bad("طلب غير صالح.");
+
+  // ٢) تحقّق Turnstile (بيتخطّى تلقائيًا لو المفاتيح مش مضبوطة)
+  const captcha = await verifyTurnstile(env, request, body.turnstileToken);
+  if (!captcha.ok) return captchaFailed();
 
   const username = normalizeUsername(body.username);
   const password = body.password;

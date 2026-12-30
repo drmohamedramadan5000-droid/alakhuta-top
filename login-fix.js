@@ -5,6 +5,13 @@
   const section = document.querySelector("[data-account-page='auth'],[data-account-page='login']");
   if (!section) return;
 
+  /* Turnstile (كابتشا مجانية) — تتحمّل بس لو المفاتيح مضبوطة على Cloudflare */
+  try {
+    const cs = document.createElement("script");
+    cs.src = "/auth-captcha.js"; cs.defer = true;
+    document.head.appendChild(cs);
+  } catch (e) {}
+
   const el = (tag, text, cls) => {
     const n = document.createElement(tag);
     if (text != null) n.textContent = text;
@@ -202,7 +209,8 @@
       e.preventDefault();
       submit(form, btn, msg, async () => {
         await api("/api/auth/login", { method: "POST", body: JSON.stringify(
-          { username: user.input.value.trim(), password: pw.input.value }) });
+          { username: user.input.value.trim(), password: pw.input.value,
+            turnstileToken: (window.khTurnstileTokenFor ? window.khTurnstileTokenFor(form) : "") }) });
         await importLocal();
         location.href = next;
       });
@@ -237,7 +245,8 @@
         if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.err("يرجى إدخال بريد إلكتروني صحيح لاستكمال إنشاء الحساب."); email.input.focus(); return; }
         const data = await api("/api/auth/register", { method: "POST", body: JSON.stringify(
           { username: user.input.value.trim(), password: pw.input.value,
-            email: em || undefined, isChild: child.checked }) });
+            email: em || undefined, isChild: child.checked,
+            turnstileToken: (window.khTurnstileTokenFor ? window.khTurnstileTokenFor(form) : "") }) });
         await importLocal();
         msg.ok(recoveryBox(data.recoveryCode, next, !!em));
       });
