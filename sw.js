@@ -1,4 +1,4 @@
-const CACHE_KEY = 'khuta-static-120';
+const CACHE_KEY = 'khuta-static-121';
 const PRECACHE_URLS = [
   '/',
   '/offline.html',
@@ -48,7 +48,7 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_KEY);
       try {
-        const res = await fetch(req);
+        const res = await fetch(req, { cache: 'no-cache' });
         if (res.ok && res.type === 'basic' && !(Number(res.headers.get('content-length') || 0) > 2097152) && !/private|no-store/i.test(res.headers.get('cache-control') || '')) {
           cache.put(req, res.clone());
         }
