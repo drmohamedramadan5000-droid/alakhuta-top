@@ -45,3 +45,15 @@ svg text{ font-family:var(--font-ui) !important; }
 /* عناوين الكروت والوصف على خط القراءة */
 .ghz-card-title{ font-family:var(--font-read) !important; }
 .ghz-card-desc{ font-family:var(--font-read) !important; font-size:20px !important; line-height:1.9 !important; }
+
+/* تباين مضمون لرؤوس الجداول في الصفحات الموسوعية */
+.uh-shell table th, .study table th { background:#0d5042 !important; color:#fffefa !important; }
+.uh-shell table td, .study table td { color:#162d24; }
+html[data-theme="dark"] .uh-shell table td, html[data-theme="dark"] .study table td { color:#e2ece7; }
+/* بطاقة شجرة النسب النبوي المرسومة */
+.uh-tree-card{margin:1.35rem 0;padding:1.15rem 1rem 1rem;background:#fbf8ef!important;border:2px solid #0d5042;border-radius:18px;box-shadow:0 8px 26px rgba(13,80,66,.10);color:#142e25!important}
+.uh-tree-card svg{width:100%;height:auto;display:block;max-width:760px;margin:0 auto}
+.uh-tree-card svg text{font-family:var(--font-read)!important}
+.uh-tree-card figcaption{margin-top:.85rem;padding-top:.75rem;border-top:1px solid #d5e2da;font-size:.92rem;line-height:1.8;color:#1e3a30!important;text-align:center}
+.uh-tree-card .uh-tree-cta{display:inline-flex;align-items:center;gap:.35rem;margin-top:.55rem;padding:.48rem 1.15rem;border-radius:999px;background:#0d5042;color:#fffefa!important;text-decoration:none;font-family:var(--font-ui)!important;font-size:.86rem;font-weight:700}
+.uh-tree-card .uh-tree-cta:hover{background:#083a31}
