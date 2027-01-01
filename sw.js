@@ -1,4 +1,4 @@
-const CACHE_KEY = 'khuta-static-134';
+const CACHE_KEY = 'khuta-static-135';
 const PRECACHE_URLS = [
   '/',
   '/offline.html',
@@ -11,7 +11,7 @@ const PRECACHE_URLS = [
   '/assets/js/academy-v8.js',
   '/assets/js/visitor-counter-v9.js',
   '/assets/js/share-card-v1.js',
-  '/assets/js/sections-drilldown-v13.js'
+  '/assets/js/sections-drilldown-v14.js'
 ];
 
 self.addEventListener('install', event => {
